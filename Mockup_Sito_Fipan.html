@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FIPAN SRL — Pannelli decorativi bilaminati Made in South Italy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  :root {
+    --red: #E30613;
+    --red-dark: #B40410;
+    --red-soft: #FFF3F4;
+    --black: #0F0F0F;
+    --gray-900: #1A1A1A;
+    --gray-700: #3D3D3D;
+    --gray-500: #6B6B6B;
+    --gray-400: #8A8A8A;
+    --gray-300: #C5C5C5;
+    --gray-200: #E5E5E5;
+    --gray-100: #F4F4F4;
+    --gray-50: #FAFAFA;
+    --white: #FFFFFF;
+  }
+
+  body {
+    font-family: 'Manrope', Calibri, -apple-system, sans-serif;
+    color: var(--gray-900);
+    background: var(--white);
+    line-height: 1.6;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .container { max-width: 1340px; margin: 0 auto; padding: 0 40px; }
+
+  /* ===== DISCLAIMER ===== */
+  .mockup-disclaimer {
+    background: linear-gradient(90deg, #FFF8E1 0%, #FFEFC4 100%);
+    border-bottom: 1px solid #F0D58A;
+    padding: 12px 40px; text-align: center;
+    font-size: 12.5px; color: #5C4A00; font-weight: 600;
+    letter-spacing: 0.2px;
+  }
+  .mockup-disclaimer strong { color: var(--gray-900); }
+
+  /* ===== TOPBAR ===== */
+  .topbar {
+    background: var(--black);
+    color: rgba(255,255,255,0.7);
+    font-size: 12px;
+    padding: 10px 0;
+    letter-spacing: 0.3px;
+  }
+  .topbar-inner {
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .topbar a {
+    color: rgba(255,255,255,0.85); text-decoration: none;
+    margin-left: 24px; font-weight: 600;
+    transition: color 0.2s;
+  }
+  .topbar a:hover { color: var(--red); }
+  .topbar .left span { margin-right: 24px; }
+  .topbar .left .dot { color: var(--red); margin-right: 8px; font-size: 10px; }
+
+  /* ===== HEADER ===== */
+  header {
+    background: var(--white);
+    border-bottom: 1px solid var(--gray-200);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(10px);
+    background: rgba(255,255,255,0.97);
+  }
+  .header-inner {
+    padding: 22px 0;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .logo img { height: 52px; display: block; }
+  nav ul { list-style: none; display: flex; gap: 38px; }
+  nav ul li { position: relative; }
+  nav ul li a {
+    color: var(--gray-900); text-decoration: none;
+    font-weight: 600; font-size: 14.5px;
+    padding: 6px 0; display: inline-block;
+    position: relative;
+    transition: color 0.2s;
+  }
+  nav ul li a::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: -2px;
+    height: 2px; background: var(--red);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.25s ease;
+  }
+  nav ul li a:hover { color: var(--red); }
+  nav ul li a:hover::after { transform: scaleX(1); }
+  nav ul li.has-dropdown a::before {
+    content: ''; position: absolute; right: -14px; top: 50%;
+    transform: translateY(-30%) rotate(45deg);
+    width: 6px; height: 6px;
+    border-right: 1.5px solid var(--gray-400);
+    border-bottom: 1.5px solid var(--gray-400);
+  }
+  .header-cta {
+    display: flex; align-items: center; gap: 16px;
+  }
+  .lang-switch {
+    font-size: 12px; font-weight: 700; color: var(--gray-400);
+    padding: 8px 14px; border: 1px solid var(--gray-200);
+    border-radius: 4px; cursor: pointer;
+    letter-spacing: 0.5px;
+  }
+  .lang-switch strong { color: var(--gray-900); }
+  .btn-primary {
+    background: var(--red); color: var(--white);
+    padding: 13px 24px; border: none; border-radius: 4px;
+    font-weight: 700; font-family: inherit; font-size: 13.5px;
+    text-decoration: none;
+    text-transform: uppercase; letter-spacing: 0.8px;
+    transition: all 0.25s ease;
+    box-shadow: 0 2px 0 0 var(--red-dark);
+    cursor: pointer;
+  }
+  .btn-primary:hover {
+    background: var(--red-dark);
+    transform: translateY(1px);
+    box-shadow: 0 1px 0 0 var(--red-dark);
+  }
+  .btn-secondary {
+    background: transparent; color: var(--white);
+    padding: 13px 24px; border: 1.5px solid rgba(255,255,255,0.4);
+    border-radius: 4px;
+    font-weight: 600; font-family: inherit; font-size: 13.5px;
+    text-decoration: none;
+    text-transform: uppercase; letter-spacing: 0.8px;
+    transition: all 0.25s ease;
+  }
+  .btn-secondary:hover {
+    background: rgba(255,255,255,0.08); border-color: var(--white);
+  }
+  .btn-outline {
+    background: transparent; color: var(--gray-900);
+    padding: 13px 24px; border: 1.5px solid var(--gray-900);
+    border-radius: 4px;
+    font-weight: 700; font-family: inherit; font-size: 13.5px;
+    text-decoration: none;
+    text-transform: uppercase; letter-spacing: 0.8px;
+    transition: all 0.25s ease;
+  }
+  .btn-outline:hover { background: var(--gray-900); color: var(--white); }
+
+  /* ===== HERO ===== */
+  .hero {
+    background: var(--black);
+    color: var(--white);
+    padding: 120px 0 140px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute;
+    top: -10%; right: -8%; width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(227,6,19,0.18) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: ''; position: absolute;
+    bottom: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+  }
+  .hero-inner {
+    position: relative; z-index: 2;
+    display: grid; grid-template-columns: 1.15fr 1fr; gap: 90px; align-items: center;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    color: var(--white);
+    font-weight: 700; font-size: 12px;
+    text-transform: uppercase; letter-spacing: 2.5px;
+    margin-bottom: 30px;
+    padding: 8px 16px;
+    background: rgba(227,6,19,0.15);
+    border: 1px solid rgba(227,6,19,0.4);
+    border-radius: 50px;
+  }
+  .hero-eyebrow .dot {
+    width: 8px; height: 8px; border-radius: 50%; background: var(--red);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(0.85); }
+  }
+  .hero h1 {
+    font-size: 64px; line-height: 1.02; font-weight: 800;
+    margin-bottom: 28px; letter-spacing: -2px;
+  }
+  .hero h1 .accent { color: var(--red); }
+  .hero h1 .light { font-weight: 300; color: var(--gray-300); }
+  .hero p.lead {
+    font-size: 18px; line-height: 1.65; max-width: 580px;
+    margin-bottom: 40px; color: var(--gray-300);
+    font-weight: 400;
+  }
+  .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; }
+
+  .hero-card {
+    background: var(--white); color: var(--gray-900);
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 40px 100px rgba(0,0,0,0.5),
+                0 0 0 1px rgba(255,255,255,0.1);
+    position: relative;
+  }
+  .hero-card-tag {
+    display: inline-block;
+    font-size: 11px; font-weight: 700; color: var(--red);
+    text-transform: uppercase; letter-spacing: 2px;
+    margin-bottom: 14px;
+  }
+  .hero-card h3 {
+    font-size: 22px; font-weight: 800; margin-bottom: 24px;
+    line-height: 1.3; letter-spacing: -0.5px;
+  }
+  .hero-card .swatch-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+    margin-bottom: 24px;
+  }
+  .hero-card .swatch {
+    aspect-ratio: 1; border-radius: 6px;
+    position: relative; overflow: hidden;
+    transition: transform 0.3s ease;
+    cursor: pointer;
+  }
+  .hero-card .swatch:hover { transform: scale(1.05); }
+  .hero-card .swatch-label {
+    position: absolute; bottom: 6px; left: 8px;
+    color: var(--white); font-size: 9px; font-weight: 700;
+    letter-spacing: 0.8px; text-transform: uppercase;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+  }
+  .hero-card .meta {
+    font-size: 13px; color: var(--gray-500);
+    padding-top: 18px; border-top: 1px solid var(--gray-200);
+    line-height: 1.6;
+  }
+  .hero-card .meta strong { color: var(--gray-900); }
+
+  /* SWATCH STYLES — più realistici */
+  .sw-shining {
+    background:
+      linear-gradient(105deg, rgba(255,255,255,0.5) 0%, transparent 30%, transparent 70%, rgba(255,255,255,0.3) 100%),
+      repeating-linear-gradient(88deg, #6B4F2E 0 2px, #8B6A3F 2px 8px, #6B4F2E 8px 14px),
+      #8B6A3F;
+  }
+  .sw-cera {
+    background:
+      radial-gradient(circle at 30% 30%, rgba(255,255,255,0.4), transparent 40%),
+      linear-gradient(135deg, #EFE5D2 0%, #D4C7B0 100%);
+  }
+  .sw-poro {
+    background:
+      repeating-linear-gradient(90deg, transparent 0 2px, rgba(0,0,0,0.18) 2px 3px),
+      repeating-linear-gradient(90deg, transparent 0 30px, rgba(0,0,0,0.08) 30px 32px),
+      linear-gradient(135deg, #5E4129 0%, #2E1F12 100%);
+  }
+  .sw-print {
+    background:
+      linear-gradient(135deg, var(--red) 0%, transparent 35%),
+      linear-gradient(225deg, #2A2A2A 0%, transparent 50%),
+      conic-gradient(from 45deg at 70% 30%, #1A1A1A, #3D3D3D, #1A1A1A);
+  }
+  .sw-plex {
+    background:
+      linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.7) 50%, transparent 70%),
+      linear-gradient(135deg, #F5F5F7 0%, #C5C5CC 100%);
+  }
+  .sw-gloss {
+    background:
+      linear-gradient(135deg, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0) 25%, rgba(255,255,255,0) 75%, rgba(255,255,255,0.4) 100%),
+      linear-gradient(45deg, #050505 0%, #1A1A1A 50%, #050505 100%);
+  }
+
+  /* ===== STATS BAR ===== */
+  .stats {
+    background: var(--white);
+    padding: 50px 0;
+    border-bottom: 1px solid var(--gray-200);
+  }
+  .stats-inner {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 50px;
+    align-items: center;
+  }
+  .stat {
+    padding: 0 20px;
+    border-right: 1px solid var(--gray-200);
+  }
+  .stat:last-child { border-right: none; }
+  .stat .num {
+    font-size: 50px; font-weight: 800; color: var(--gray-900);
+    line-height: 1; margin-bottom: 10px; letter-spacing: -2px;
+  }
+  .stat .num .accent { color: var(--red); }
+  .stat .label {
+    font-size: 12.5px; color: var(--gray-500); font-weight: 600;
+    text-transform: uppercase; letter-spacing: 1.5px;
+  }
+
+  /* ===== SECTIONS ===== */
+  section { padding: 130px 0; }
+  .section-header { text-align: center; margin-bottom: 80px; }
+  .section-header.left { text-align: left; max-width: 720px; margin-left: 0; }
+  .section-eyebrow {
+    display: inline-block;
+    color: var(--red); font-weight: 700; font-size: 12px;
+    text-transform: uppercase; letter-spacing: 3px;
+    margin-bottom: 18px;
+    padding: 6px 14px;
+    background: var(--red-soft);
+    border-radius: 50px;
+  }
+  .section-header h2 {
+    font-size: 50px; font-weight: 800; line-height: 1.05;
+    letter-spacing: -1.5px; margin-bottom: 20px;
+    color: var(--gray-900);
+  }
+  .section-header h2 .accent { color: var(--red); }
+  .section-header h2 .light { font-weight: 300; color: var(--gray-500); }
+  .section-header p.lead {
+    font-size: 17px; color: var(--gray-500);
+    max-width: 720px; margin: 0 auto;
+    line-height: 1.7;
+  }
+  .section-header.left p.lead { margin: 0; }
+
+  /* ===== 6 LINEE GRID ===== */
+  .lines-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px;
+  }
+  .line-card {
+    position: relative;
+    aspect-ratio: 0.95;
+    border-radius: 8px; overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+  }
+  .line-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.18);
+  }
+  .line-card .visual {
+    position: absolute; inset: 0;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .line-card:hover .visual { transform: scale(1.06); }
+  .line-card .overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, transparent 40%, rgba(0,0,0,0.35) 65%, rgba(0,0,0,0.92) 100%);
+  }
+  .line-card .content {
+    position: absolute; left: 32px; right: 32px; bottom: 32px;
+    color: var(--white); z-index: 2;
+  }
+  .line-card .num-tag {
+    display: inline-block;
+    background: var(--red); color: var(--white);
+    padding: 5px 12px; font-size: 10.5px; font-weight: 700;
+    letter-spacing: 1.8px; margin-bottom: 14px;
+    border-radius: 3px;
+  }
+  .line-card h3 {
+    font-size: 28px; font-weight: 800; letter-spacing: -0.5px;
+    margin-bottom: 8px; line-height: 1.1;
+  }
+  .line-card p {
+    font-size: 14.5px; opacity: 0.9; line-height: 1.5;
+    color: rgba(255,255,255,0.92);
+  }
+  .line-card .arrow {
+    position: absolute; top: 24px; right: 24px; z-index: 3;
+    width: 44px; height: 44px; border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; font-weight: 600;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .line-card:hover .arrow {
+    background: var(--red); border-color: var(--red);
+    transform: rotate(-45deg) scale(1.05);
+  }
+
+  /* Stili visivi linee */
+  .v-shining {
+    background:
+      linear-gradient(95deg, rgba(255,255,255,0.55) 0%, transparent 25%, transparent 75%, rgba(255,255,255,0.3) 100%),
+      repeating-linear-gradient(89deg, #5E3F1F 0 2px, #8B6A3F 2px 7px, #6B4F2E 7px 12px),
+      #8B6A3F;
+  }
+  .v-cera {
+    background:
+      radial-gradient(circle at 25% 30%, rgba(255,255,255,0.45), transparent 45%),
+      radial-gradient(circle at 75% 70%, rgba(0,0,0,0.06), transparent 45%),
+      linear-gradient(135deg, #EFE5D2 0%, #C9BAA0 100%);
+  }
+  .v-poro {
+    background:
+      repeating-linear-gradient(91deg, transparent 0 2px, rgba(0,0,0,0.22) 2px 3px),
+      repeating-linear-gradient(91deg, transparent 0 28px, rgba(255,255,255,0.06) 28px 30px),
+      linear-gradient(135deg, #5E4129 0%, #2E1F12 100%);
+  }
+  .v-print {
+    background:
+      linear-gradient(135deg, transparent 40%, rgba(227,6,19,0.5) 70%, transparent 100%),
+      linear-gradient(225deg, transparent 30%, rgba(255,255,255,0.08) 60%, transparent 100%),
+      conic-gradient(from 45deg at 60% 40%, #1A1A1A, #3D3D3D, #1A1A1A, #2A2A2A);
+  }
+  .v-plex {
+    background:
+      linear-gradient(115deg, transparent 25%, rgba(255,255,255,0.65) 45%, rgba(255,255,255,0.2) 55%, transparent 75%),
+      linear-gradient(135deg, #F8F8FA 0%, #B8B8C0 100%);
+  }
+  .v-gloss {
+    background:
+      linear-gradient(135deg, rgba(255,255,255,0.65) 0%, rgba(255,255,255,0) 22%, rgba(255,255,255,0) 78%, rgba(255,255,255,0.45) 100%),
+      linear-gradient(45deg, #030303 0%, #1F1F1F 50%, #030303 100%);
+  }
+
+  /* ===== SISTEMA DECORO × SUPPORTO ===== */
+  .system-section {
+    background: var(--gray-50);
+    position: relative;
+  }
+  .system-grid {
+    display: grid; grid-template-columns: 1fr 1.2fr; gap: 80px; align-items: center;
+  }
+  .system-text h2 {
+    font-size: 50px; font-weight: 800; line-height: 1.05;
+    letter-spacing: -1.5px; margin-bottom: 24px;
+  }
+  .system-text h2 .accent { color: var(--red); }
+  .system-text .lead {
+    font-size: 17px; color: var(--gray-700);
+    margin-bottom: 36px; line-height: 1.7;
+  }
+  .system-text ul { list-style: none; }
+  .system-text ul li {
+    padding: 18px 0 18px 36px;
+    border-bottom: 1px solid var(--gray-200);
+    position: relative;
+    font-weight: 600; font-size: 15px;
+    color: var(--gray-900);
+  }
+  .system-text ul li::before {
+    content: ''; position: absolute; left: 0; top: 24px;
+    width: 24px; height: 2px; background: var(--red);
+  }
+  .system-text ul li:last-child { border-bottom: none; }
+  .system-text ul li .desc {
+    display: block; font-weight: 400;
+    color: var(--gray-500); font-size: 13.5px;
+    margin-top: 4px;
+  }
+
+  /* Matrice visiva supporti × decori */
+  .matrix-card {
+    background: var(--white);
+    padding: 36px;
+    border-radius: 12px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.08);
+    border: 1px solid var(--gray-200);
+  }
+  .matrix-title {
+    font-size: 11px; font-weight: 700; color: var(--red);
+    text-transform: uppercase; letter-spacing: 2.5px;
+    margin-bottom: 6px;
+  }
+  .matrix-card h4 {
+    font-size: 22px; font-weight: 800; margin-bottom: 28px;
+    letter-spacing: -0.5px;
+  }
+  .matrix-table {
+    display: grid;
+    grid-template-columns: 1.4fr repeat(4, 1fr);
+    gap: 1px;
+    background: var(--gray-200);
+    border-radius: 8px; overflow: hidden;
+    font-size: 12.5px;
+  }
+  .matrix-table > div {
+    background: var(--white);
+    padding: 14px 12px;
+    text-align: center;
+  }
+  .matrix-table .head {
+    background: var(--gray-900); color: var(--white);
+    font-weight: 700; font-size: 11.5px;
+    letter-spacing: 0.5px; text-transform: uppercase;
+    padding: 16px 10px;
+  }
+  .matrix-table .row-label {
+    background: var(--gray-100); color: var(--gray-900);
+    text-align: left; font-weight: 700; font-size: 13px;
+    padding: 14px 16px;
+  }
+  .matrix-table .row-label small {
+    display: block; font-weight: 500;
+    color: var(--gray-500); font-size: 11px;
+    margin-top: 2px;
+  }
+  .matrix-table .check { color: var(--red); font-weight: 800; font-size: 16px; }
+  .matrix-table .dash { color: var(--gray-300); font-weight: 600; }
+  .matrix-legend {
+    margin-top: 18px; font-size: 12px; color: var(--gray-500);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .matrix-legend .key {
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .matrix-legend .key .check { font-size: 14px; }
+
+  /* ===== APPLICAZIONI ===== */
+  .applications-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+  }
+  .app-card {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    padding: 40px 32px;
+    border-radius: 8px;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+  .app-card::before {
+    content: ''; position: absolute; left: 0; top: 0;
+    width: 4px; height: 100%; background: var(--red);
+    transform: scaleY(0); transform-origin: top;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .app-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 50px rgba(0,0,0,0.1);
+    border-color: var(--gray-200);
+  }
+  .app-card:hover::before { transform: scaleY(1); }
+  .app-card .num {
+    font-size: 13px; font-weight: 700; color: var(--red);
+    margin-bottom: 16px; letter-spacing: 2.5px;
+  }
+  .app-card h3 {
+    font-size: 22px; font-weight: 800; margin-bottom: 14px;
+    letter-spacing: -0.3px;
+  }
+  .app-card p {
+    font-size: 14.5px; color: var(--gray-500);
+    line-height: 1.7; margin-bottom: 22px;
+  }
+  .app-card .read-more {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--gray-900); font-weight: 700; font-size: 13px;
+    text-decoration: none; text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: color 0.2s;
+  }
+  .app-card .read-more::after {
+    content: '→';
+    transition: transform 0.3s;
+  }
+  .app-card:hover .read-more::after { transform: translateX(4px); }
+  .app-card:hover .read-more { color: var(--red); }
+
+  /* ===== TARGETS ===== */
+  .targets-section { background: var(--gray-50); }
+  .targets-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  }
+  .target {
+    background: var(--white);
+    padding: 50px 36px;
+    border-radius: 8px;
+    border: 1px solid var(--gray-200);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    overflow: hidden;
+  }
+  .target:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.1);
+  }
+  .target .role-tag {
+    display: inline-block;
+    font-size: 11px; font-weight: 700; color: var(--red);
+    text-transform: uppercase; letter-spacing: 2.5px;
+    margin-bottom: 18px;
+    padding: 5px 12px;
+    background: var(--red-soft);
+    border-radius: 3px;
+  }
+  .target h3 {
+    font-size: 26px; font-weight: 800;
+    margin-bottom: 18px; line-height: 1.15;
+    letter-spacing: -0.5px;
+  }
+  .target p {
+    font-size: 14.5px; color: var(--gray-500);
+    line-height: 1.7; margin-bottom: 24px;
+  }
+  .target .target-link {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--gray-900); font-weight: 700; font-size: 13px;
+    text-decoration: none; text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 2px solid var(--red);
+    padding-bottom: 4px;
+    transition: gap 0.3s;
+  }
+  .target .target-link::after { content: '→'; transition: transform 0.3s; }
+  .target:hover .target-link::after { transform: translateX(4px); }
+
+  /* ===== SERVIZI AL CLIENTE ===== */
+  .services-cta {
+    background: var(--black);
+    color: var(--white);
+    padding: 130px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .services-cta::before {
+    content: ''; position: absolute;
+    top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 800px; height: 800px;
+    background: radial-gradient(circle, rgba(227,6,19,0.12) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .services-cta-header {
+    text-align: center; margin-bottom: 70px; position: relative; z-index: 2;
+  }
+  .services-cta-header .section-eyebrow {
+    background: rgba(227,6,19,0.15);
+    border: 1px solid rgba(227,6,19,0.4);
+  }
+  .services-cta-header h2 {
+    font-size: 50px; font-weight: 800; line-height: 1.05;
+    letter-spacing: -1.5px; margin-bottom: 20px;
+    color: var(--white);
+  }
+  .services-cta-header h2 .accent { color: var(--red); }
+  .services-cta-header p.lead {
+    font-size: 17px; color: var(--gray-300);
+    max-width: 700px; margin: 0 auto;
+    line-height: 1.7;
+  }
+  .services-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 30px;
+    position: relative; z-index: 2;
+  }
+  .service-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 50px 44px;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    backdrop-filter: blur(20px);
+  }
+  .service-card:hover {
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(227,6,19,0.5);
+    transform: translateY(-6px);
+  }
+  .service-card .service-icon {
+    width: 64px; height: 64px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--red) 0%, var(--red-dark) 100%);
+    margin-bottom: 28px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--white);
+    font-size: 28px; font-weight: 800;
+    box-shadow: 0 10px 30px rgba(227,6,19,0.3);
+  }
+  .service-card h3 {
+    font-size: 28px; font-weight: 800;
+    margin-bottom: 16px; letter-spacing: -0.5px;
+    color: var(--white);
+  }
+  .service-card p {
+    font-size: 15.5px; color: var(--gray-300);
+    line-height: 1.7; margin-bottom: 30px;
+  }
+  .service-card ul {
+    list-style: none; margin-bottom: 32px;
+  }
+  .service-card ul li {
+    padding: 10px 0;
+    font-size: 14px; color: var(--gray-300);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    display: flex; align-items: center; gap: 12px;
+  }
+  .service-card ul li::before {
+    content: ''; width: 5px; height: 5px;
+    border-radius: 50%; background: var(--red);
+    flex-shrink: 0;
+  }
+  .service-card ul li:last-child { border-bottom: none; }
+
+  /* ===== BLOG TEASER ===== */
+  .blog-teaser {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px;
+  }
+  .blog-card {
+    background: var(--white);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--gray-200);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    cursor: pointer;
+  }
+  .blog-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 50px rgba(0,0,0,0.1);
+    border-color: var(--gray-200);
+  }
+  .blog-card .blog-img {
+    height: 220px; position: relative;
+    overflow: hidden;
+  }
+  .blog-card .blog-img.bg-1 {
+    background:
+      repeating-linear-gradient(91deg, transparent 0 2px, rgba(0,0,0,0.22) 2px 3px),
+      repeating-linear-gradient(91deg, transparent 0 28px, rgba(255,255,255,0.06) 28px 30px),
+      linear-gradient(135deg, #5E4129 0%, #2E1F12 100%);
+  }
+  .blog-card .blog-img.bg-2 {
+    background:
+      radial-gradient(circle at 25% 30%, rgba(255,255,255,0.45), transparent 45%),
+      linear-gradient(135deg, #EFE5D2 0%, #C9BAA0 100%);
+  }
+  .blog-card .blog-img.bg-3 {
+    background:
+      linear-gradient(135deg, transparent 40%, rgba(227,6,19,0.4) 70%, transparent 100%),
+      linear-gradient(45deg, #1A1A1A 0%, #2B2B2B 100%);
+  }
+  .blog-card .blog-cat {
+    position: absolute; top: 18px; left: 18px;
+    background: var(--white); color: var(--gray-900);
+    padding: 6px 14px;
+    font-size: 10.5px; font-weight: 700;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    border-radius: 50px;
+  }
+  .blog-card .blog-content { padding: 28px 26px; }
+  .blog-card .blog-date {
+    font-size: 12px; color: var(--gray-400);
+    text-transform: uppercase; letter-spacing: 1.5px;
+    margin-bottom: 12px; font-weight: 600;
+  }
+  .blog-card h3 {
+    font-size: 19.5px; font-weight: 800;
+    line-height: 1.35; margin-bottom: 14px;
+    letter-spacing: -0.3px;
+  }
+  .blog-card p { font-size: 14px; color: var(--gray-500); line-height: 1.6; }
+  .blog-cta-bottom {
+    text-align: center; margin-top: 50px;
+  }
+
+  /* ===== ALBERATURA SITEMAP ===== */
+  .sitemap-banner {
+    background:
+      linear-gradient(180deg, var(--gray-50) 0%, var(--white) 100%);
+    border-top: 1px solid var(--gray-200);
+    padding: 100px 0;
+  }
+  .sitemap-title { text-align: center; margin-bottom: 60px; }
+  .sitemap-title h2 {
+    font-size: 42px; font-weight: 800;
+    letter-spacing: -1.2px;
+  }
+  .sitemap-title h2 .accent { color: var(--red); }
+  .sitemap-grid {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px;
+  }
+  .sitemap-col {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    padding: 28px 24px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+  }
+  .sitemap-col:hover {
+    border-color: var(--red);
+    box-shadow: 0 14px 40px rgba(0,0,0,0.06);
+    transform: translateY(-4px);
+  }
+  .sitemap-col h3 {
+    font-size: 12.5px; font-weight: 800; color: var(--gray-900);
+    text-transform: uppercase; letter-spacing: 1.5px;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--red);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .sitemap-col h3 .num {
+    background: var(--red); color: var(--white);
+    width: 24px; height: 24px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 50%; font-size: 11px;
+  }
+  .sitemap-col ul { list-style: none; }
+  .sitemap-col ul li {
+    padding: 8px 0 8px 18px;
+    font-size: 13px; color: var(--gray-700);
+    position: relative;
+    font-weight: 600;
+  }
+  .sitemap-col ul li::before {
+    content: ''; position: absolute; left: 0; top: 17px;
+    width: 8px; height: 1px; background: var(--gray-400);
+  }
+  .sitemap-col ul ul {
+    margin-top: 4px; padding-left: 6px;
+    border-left: 1px solid var(--gray-200);
+  }
+  .sitemap-col ul ul li {
+    font-size: 12px; color: var(--gray-500);
+    padding: 4px 0 4px 12px;
+    font-weight: 500;
+  }
+  .sitemap-col ul ul li::before {
+    width: 4px; top: 13px; background: var(--gray-300);
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--black);
+    color: var(--gray-300);
+    padding: 90px 0 30px;
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 60px;
+    padding-bottom: 60px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .footer-brand img {
+    height: 52px; margin-bottom: 24px;
+    background: var(--white);
+    padding: 10px 14px; border-radius: 4px;
+  }
+  .footer-brand p {
+    font-size: 14.5px; line-height: 1.7;
+    max-width: 380px; color: var(--gray-300);
+    margin-bottom: 28px;
+  }
+  .footer-brand .socials {
+    display: flex; gap: 10px;
+  }
+  .footer-brand .socials a {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--white); text-decoration: none;
+    font-size: 13px; font-weight: 700;
+    transition: all 0.2s;
+  }
+  .footer-brand .socials a:hover {
+    background: var(--red); border-color: var(--red);
+  }
+  .footer-col h4 {
+    font-size: 12.5px; font-weight: 800; color: var(--white);
+    text-transform: uppercase; letter-spacing: 2px;
+    margin-bottom: 24px;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 14px; }
+  .footer-col ul li a {
+    color: var(--gray-300); text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s;
+  }
+  .footer-col ul li a:hover { color: var(--red); }
+  .footer-bottom {
+    padding-top: 30px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 12.5px; color: var(--gray-400);
+    flex-wrap: wrap; gap: 20px;
+  }
+  .footer-certs { display: flex; gap: 12px; align-items: center; }
+  .footer-cert-tag {
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 6px 14px;
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 1.5px;
+    border-radius: 50px;
+    color: var(--gray-300);
+  }
+</style>
+</head>
+<body>
+
+<!-- DISCLAIMER MOCKUP -->
+<div class="mockup-disclaimer">
+  <strong>MOCKUP DIMOSTRATIVO</strong> · Anteprima visiva del nuovo sito Fipan SRL · Le immagini delle finiture sono simulazioni grafiche e non rappresentano i decori reali del catalogo
+</div>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="container topbar-inner">
+    <div class="left">
+      <span><span class="dot">●</span>Produzione su commessa</span>
+      <span>Lamezia Terme · Calabria · Made in Italy</span>
+    </div>
+    <div class="right">
+      <a href="#">Area Riservata</a>
+      <a href="#">Listino PDF</a>
+      <a href="tel:+390968419271">+39 0968 419271</a>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="container header-inner">
+    <div class="logo">
+      <img src="data:image/jpeg;base64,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rNu/X8ZJJsC9R0ieynMXiz0T3eHfNp3veKG01CztmCL0ypX5SoddumT14LjCW4GLc2quvIM7JtCAauinjF6we64e490ZFYXMYMMsavOXlyhSnq0PC6AFspa2Co39zKxnqnv4XbFTz/XC7GK8T8y+PU1OsozZ7dItjisvtzjsSkyYWn9HR9fyF3Tbh6J7vDvm073vPRONw7J8ywBmoecPxJBOILi7nC+9wAhO45kyBqc2548Pee6HqLHQtL67yrKmsK5Nl4YY8C16iuZpGLsLGO/YWumKUA3VZvN70w6mUSsHhfnqaPWXYwGeo/EAQsdJ54GvV9wvTPSYsZrNQ+POfsU/YoMZd5v4n7T8T96n7FBnL1V+J+0/ED+59Rb7/wAQLEN6/ifsU/Yp+4/Eq+z8T9impHVX4n7T8QyADq+p+0/EGUPRT4n7FP2H4mJBvX8TAljmvqZUDkj4n7FBGReL6mBBHV9TUJ1T8RZBdF9cKLydPz98TSUkBpwMzfmRLwcSJx8C7y/o778b6/Ud0FbPBEI0mTBphaHT8v6U+i6iZV4D93O7IgAQyVf4/wCAX//aAAwDAQICAgMCAAAQ8888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888865+88888888888888886s0AR7x2+4594+833888+/G/O+u0CS2ZjjUM6z30810Gc726ICcfV/J/8LT3/txmuPufOvOM/wD/AM67+96xnRbzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz/2gAIAQMCAT8Q/wBQmlrIFPgQGlXOl5IZ57KB8PX/AMOC9eOmea+DVh1mFiHNV05YEyfJDCmapkETM8F2M1aNmjBBLSzijG+ymZ6wNwqmw448JWfSizhpmq8naHJW2VpC8bCDAAN2ULL3QyBiwiAzxBfhjM3TovI1V5BFTbFLAWhulzcB54QFXq1gC6LzRBmSymbWFDjBKgLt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" alt="Fipan SRL — Pannelli decorativi bilaminati">
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#">Azienda</a></li>
+        <li class="has-dropdown"><a href="#linee">Le 6 Linee</a></li>
+        <li class="has-dropdown"><a href="#sistema">Supporti</a></li>
+        <li><a href="#applicazioni">Applicazioni</a></li>
+        <li><a href="#blog">Blog</a></li>
+        <li><a href="#contatti">Contatti</a></li>
+      </ul>
+    </nav>
+    <div class="header-cta">
+      <div class="lang-switch"><strong>IT</strong> · EN</div>
+      <a href="#servizi" class="btn-primary">Richiedi campioni</a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container hero-inner">
+    <div>
+      <div class="hero-eyebrow">
+        <span class="dot"></span>
+        Produttore italiano · Bilaminato decorativo
+      </div>
+      <h1>Sei <span class="accent">linee identitarie</span>.<br>Tutti i supporti.<br><span class="light">Una sola firma calabrese.</span></h1>
+      <p class="lead">Fipan è il produttore di pannelli bilaminati Made in South Italy. Sei collezioni decorative — Shining Oak, Cera, Poro Legno, Print, Plex, Gloss — combinabili su multistrato, listellare, MDF e truciolare in versione standard, ignifugo e idrofugo. Produzione su commessa, evasione veloce, mazzetta sempre aggiornata.</p>
+      <div class="hero-cta">
+        <a href="#servizi" class="btn-primary">Richiedi campioni</a>
+        <a href="#servizi" class="btn-secondary">Prenota una consulenza</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-tag">Le 6 Linee Fipan</div>
+      <h3>L'ampiezza decoro × supporto in un solo brand</h3>
+      <div class="swatch-grid">
+        <div class="swatch sw-shining"><span class="swatch-label">Shining Oak</span></div>
+        <div class="swatch sw-cera"><span class="swatch-label">Cera</span></div>
+        <div class="swatch sw-poro"><span class="swatch-label">Poro Legno</span></div>
+        <div class="swatch sw-print"><span class="swatch-label">Print</span></div>
+        <div class="swatch sw-plex"><span class="swatch-label">Plex</span></div>
+        <div class="swatch sw-gloss"><span class="swatch-label">Gloss</span></div>
+      </div>
+      <div class="meta"><strong>Disponibili</strong> in formati industriali · standard, ignifugo e idrofugo a richiesta</div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="container stats-inner">
+    <div class="stat"><div class="num"><span class="accent">6</span></div><div class="label">Linee decorative</div></div>
+    <div class="stat"><div class="num">4</div><div class="label">Supporti tecnici</div></div>
+    <div class="stat"><div class="num">3</div><div class="label">Versioni · std · ignifugo · idrofugo</div></div>
+    <div class="stat"><div class="num">100%</div><div class="label">Made in South Italy</div></div>
+  </div>
+</div>
+
+<!-- 6 LINEE -->
+<section id="linee">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow">Catalogo decorativo</div>
+      <h2>Le <span class="accent">6 Linee</span> Fipan</h2>
+      <p class="lead">Sei collezioni studiate per coprire l'intera gamma dei trend dell'arredo contemporaneo: dalle finiture rovere lucido alle texture poro aperto, dalle stampe digitali custom agli effetti specchianti. Ogni linea è disponibile su tutti i supporti tecnici.</p>
+    </div>
+    <div class="lines-grid">
+      <div class="line-card">
+        <div class="visual v-shining"></div>
+        <div class="overlay"></div>
+        <div class="arrow">→</div>
+        <div class="content">
+          <span class="num-tag">LINEA 01</span>
+          <h3>Shining Oak</h3>
+          <p>Finitura rovere lucido. Effetto premium per cucine e showroom.</p>
+        </div>
+      </div>
+      <div class="line-card">
+        <div class="visual v-cera"></div>
+        <div class="overlay"></div>
+        <div class="arrow">→</div>
+        <div class="content">
+          <span class="num-tag">LINEA 02</span>
+          <h3>Linea Cera</h3>
+          <p>Finitura cerata opaca. Tatto morbido, eleganza minimal.</p>
+        </div>
+      </div>
+      <div class="line-card">
+        <div class="visual v-poro"></div>
+        <div class="overlay"></div>
+        <div class="arrow">→</div>
+        <div class="content">
+          <span class="num-tag">LINEA 03</span>
+          <h3>Poro Legno</h3>
+          <p>Texture effetto legno con poro a vista. Naturalezza autentica.</p>
+        </div>
+      </div>
+      <div class="line-card">
+        <div class="visual v-print"></div>
+        <div class="overlay"></div>
+        <div class="arrow">→</div>
+        <div class="content">
+          <span class="num-tag">LINEA 04</span>
+          <h3>Print</h3>
+          <p>Stampa decorativa digitale custom. Per progetti unici.</p>
+        </div>
+      </div>
+      <div class="line-card">
+        <div class="visual v-plex"></div>
+        <div class="overlay"></div>
+        <div class="arrow">→</div>
+        <div class="content">
+          <span class="num-tag">LINEA 05</span>
+          <h3>Plex</h3>
+          <p>Finitura plexiglass acrilica. Profondità e brillantezza.</p>
+        </div>
+      </div>
+      <div class="line-card">
+        <div class="visual v-gloss"></div>
+        <div class="overlay"></div>
+        <div class="arrow">→</div>
+        <div class="content">
+          <span class="num-tag">LINEA 06</span>
+          <h3>Gloss</h3>
+          <p>Ultra-lucido specchiante. Massima riflessione e impatto visivo.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SISTEMA DECORO × SUPPORTO -->
+<section id="sistema" class="system-section">
+  <div class="container">
+    <div class="system-grid">
+      <div class="system-text">
+        <div class="section-eyebrow">Sistema Fipan</div>
+        <h2>Decoro <span class="accent">×</span> Supporto</h2>
+        <p class="lead">Ogni decoro Fipan è disponibile su quattro supporti tecnici, ciascuno selezionabile in versione standard, ignifuga o idrofuga. Una matrice completa che copre ogni esigenza tecnica e progettuale, dal mobile al contract.</p>
+        <ul>
+          <li>Multistrato di pioppo, betulla, okumé
+            <span class="desc">Per applicazioni leggere e progetti curvati</span>
+          </li>
+          <li>Listellari in abete e pioppo
+            <span class="desc">Anima massellata per stabilità strutturale</span>
+          </li>
+          <li>MDF · standard, ignifugo, idrofugo
+            <span class="desc">Lavorabilità ottimale, ideale per anta sagomata</span>
+          </li>
+          <li>Truciolare · standard, ignifugo, idrofugo
+            <span class="desc">Massima resa industriale e ottimizzazione costi</span>
+          </li>
+        </ul>
+      </div>
+      <div class="matrix-card">
+        <div class="matrix-title">Matrice di disponibilità</div>
+        <h4>Decoro × Supporto · combinazioni</h4>
+        <div class="matrix-table">
+          <div class="head">Linea decorativa</div>
+          <div class="head">Multistrato</div>
+          <div class="head">Listellare</div>
+          <div class="head">MDF</div>
+          <div class="head">Truciolare</div>
+
+          <div class="row-label">Shining Oak<small>Rovere lucido</small></div>
+          <div class="check">●</div><div class="check">●</div><div class="check">●</div><div class="check">●</div>
+
+          <div class="row-label">Linea Cera<small>Cerato opaco</small></div>
+          <div class="check">●</div><div class="check">●</div><div class="check">●</div><div class="check">●</div>
+
+          <div class="row-label">Poro Legno<small>Texture aperta</small></div>
+          <div class="check">●</div><div class="check">●</div><div class="check">●</div><div class="check">●</div>
+
+          <div class="row-label">Print<small>Stampa digitale</small></div>
+          <div class="check">●</div><div class="dash">—</div><div class="check">●</div><div class="check">●</div>
+
+          <div class="row-label">Plex<small>Acrilica</small></div>
+          <div class="dash">—</div><div class="dash">—</div><div class="check">●</div><div class="check">●</div>
+
+          <div class="row-label">Gloss<small>Ultra lucido</small></div>
+          <div class="dash">—</div><div class="dash">—</div><div class="check">●</div><div class="check">●</div>
+        </div>
+        <div class="matrix-legend">
+          <span class="key"><span class="check">●</span> Disponibile</span>
+          <span>Versioni: standard · ignifugo · idrofugo a richiesta</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPLICAZIONI -->
+<section id="applicazioni">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow">Settori di applicazione</div>
+      <h2>Per chi <span class="accent">lavoriamo</span></h2>
+      <p class="lead">Il bilaminato Fipan è il semilavorato decorativo che entra nella filiera del mobile, del contract e dell'arredo professionale. Dalla produzione industriale di cucine alla falegnameria artigiana, dallo studio di architettura all'allestimento navale.</p>
+    </div>
+    <div class="applications-grid">
+      <div class="app-card">
+        <div class="num">01</div>
+        <h3>Industria del Mobile</h3>
+        <p>Cucine in serie, armadi, mobili componibili. Riproducibilità del decoro su lotti successivi e gestione tecnica del capitolato.</p>
+        <a href="#" class="read-more">Scopri</a>
+      </div>
+      <div class="app-card">
+        <div class="num">02</div>
+        <h3>Arredo Contract</h3>
+        <p>Alberghi, ristoranti, retail, navi da crociera. Versioni ignifuga e idrofuga per i settori regolamentati.</p>
+        <a href="#" class="read-more">Scopri</a>
+      </div>
+      <div class="app-card">
+        <div class="num">03</div>
+        <h3>Falegnameria Artigiana</h3>
+        <p>Mobili su misura, cucine private, allestimenti residenziali. Lotti modulari, mazzetta sempre aggiornata, prossimità Sud Italia.</p>
+        <a href="#" class="read-more">Scopri</a>
+      </div>
+      <div class="app-card">
+        <div class="num">04</div>
+        <h3>Porte e Stipiti</h3>
+        <p>Ante, telai, porte interne. Finiture coordinate per progetti d'insieme con la pannellatura del mobile.</p>
+        <a href="#" class="read-more">Scopri</a>
+      </div>
+      <div class="app-card">
+        <div class="num">05</div>
+        <h3>Allestimenti e Showroom</h3>
+        <p>Negozi retail, fiere, esposizioni temporanee. Stampa digitale custom per progetti unici e di breve serie.</p>
+        <a href="#" class="read-more">Scopri</a>
+      </div>
+      <div class="app-card">
+        <div class="num">06</div>
+        <h3>Studio di Progettazione</h3>
+        <p>Architetti, interior designer, allestitori. Catalogo digitale, schede tecniche, campionatura rapida per i tuoi capitolati.</p>
+        <a href="#" class="read-more">Scopri</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TARGETS -->
+<section class="targets-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow">A chi parliamo</div>
+      <h2>Tre <span class="accent">interlocutori</span>, una sola filiera</h2>
+      <p class="lead">Fipan dialoga con tre profili professionali distinti, ognuno con esigenze proprie. Il sito offre ai tre target il percorso e le informazioni più adatte.</p>
+    </div>
+    <div class="targets-grid">
+      <div class="target">
+        <div class="role-tag">Target 01</div>
+        <h3>Falegname Artigiano del Sud</h3>
+        <p>Disponibilità immediata, mazzetta fisica aggiornata, lotti modulari, prezzo competitivo grazie alla produzione locale. La quantità giusta nel tempo giusto.</p>
+        <a href="#" class="target-link">Scopri il percorso</a>
+      </div>
+      <div class="target">
+        <div class="role-tag">Target 02</div>
+        <h3>Mobilificio Industriale Contract</h3>
+        <p>Ampiezza supporti × decoro, riproducibilità del lotto, ignifugo e idrofugo per i settori regolamentati, dialogo tecnico diretto col produttore.</p>
+        <a href="#" class="target-link">Scopri il percorso</a>
+      </div>
+      <div class="target">
+        <div class="role-tag">Target 03</div>
+        <h3>Studio Architettura · Designer</h3>
+        <p>Catalogo digitale, schede tecniche scaricabili, campionatura rapida, finiture trend (Plex, Gloss, Print) per moodboard e capitolati.</p>
+        <a href="#" class="target-link">Scopri il percorso</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIZI AL CLIENTE -->
+<section id="servizi" class="services-cta">
+  <div class="container">
+    <div class="services-cta-header">
+      <div class="section-eyebrow">Servizi al cliente</div>
+      <h2>Due modi per <span class="accent">iniziare</span></h2>
+      <p class="lead">Sia che tu voglia toccare con mano le finiture, sia che tu abbia bisogno di un supporto tecnico-progettuale, il nostro team commerciale è dedicato ai professionisti della filiera del legno.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">01</div>
+        <h3>Richiedi campioni</h3>
+        <p>Ricevi gratuitamente le mazzette delle 6 linee Fipan con i supporti disponibili, per scegliere a tatto la finitura giusta nei tuoi progetti.</p>
+        <ul>
+          <li>Mazzette delle 6 linee complete</li>
+          <li>Versione fisica · spedizione gratuita</li>
+          <li>Disponibilità anche di pannelli campione</li>
+          <li>Spedizione in 3-5 giorni lavorativi</li>
+        </ul>
+        <a href="#" class="btn-primary">Richiedi campioni gratuiti</a>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">02</div>
+        <h3>Prenota una consulenza</h3>
+        <p>Un commerciale tecnico Fipan ti accompagna nella selezione del decoro × supporto giusto per la tua commessa. Anche da remoto, anche su capitolato.</p>
+        <ul>
+          <li>Analisi del tuo capitolato di progetto</li>
+          <li>Consulenza tecnica dedicata</li>
+          <li>Preventivi personalizzati per commessa</li>
+          <li>Supporto per ignifugo / idrofugo / certificazioni</li>
+        </ul>
+        <a href="#" class="btn-primary">Prenota consulenza</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG TEASER -->
+<section id="blog">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow">Blog tecnico</div>
+      <h2>Le <span class="accent">guide</span> del bilaminato</h2>
+      <p class="lead">Approfondimenti tecnici, guide alla scelta della finitura e del supporto, tendenze dell'arredo. Contenuti pensati per i professionisti della filiera.</p>
+    </div>
+    <div class="blog-teaser">
+      <div class="blog-card">
+        <div class="blog-img bg-1">
+          <span class="blog-cat">Guida</span>
+        </div>
+        <div class="blog-content">
+          <div class="blog-date">15 Aprile 2026</div>
+          <h3>HPL, CPL o melaminico: come scegliere il bilaminato giusto</h3>
+          <p>Le tre tecnologie di rivestimento a confronto. Differenze tecniche, applicazioni ideali, fascia di prezzo.</p>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-img bg-2">
+          <span class="blog-cat">Tendenze</span>
+        </div>
+        <div class="blog-content">
+          <div class="blog-date">8 Aprile 2026</div>
+          <h3>Linea Cera: perché l'opaco sta tornando protagonista nelle cucine</h3>
+          <p>Il ritorno del finishing opaco nei progetti residenziali e contract. Il caso della Linea Cera Fipan.</p>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-img bg-3">
+          <span class="blog-cat">Tecnico</span>
+        </div>
+        <div class="blog-content">
+          <div class="blog-date">2 Aprile 2026</div>
+          <h3>MDF ignifugo o truciolare ignifugo? La scelta nei progetti contract</h3>
+          <p>Resistenza al fuoco, lavorabilità, costi: come scegliere il supporto ignifugo per il tuo capitolato alberghiero.</p>
+        </div>
+      </div>
+    </div>
+    <div class="blog-cta-bottom">
+      <a href="#" class="btn-outline">Vai al blog</a>
+    </div>
+  </div>
+</section>
+
+<!-- ALBERATURA -->
+<section class="sitemap-banner">
+  <div class="container">
+    <div class="sitemap-title">
+      <div class="section-eyebrow">Anteprima alberatura</div>
+      <h2>Mappa del <span class="accent">nuovo sito</span></h2>
+    </div>
+    <div class="sitemap-grid">
+      <div class="sitemap-col">
+        <h3><span class="num">1</span>Azienda</h3>
+        <ul>
+          <li>Chi siamo
+            <ul>
+              <li>Storia</li>
+              <li>Stabilimento Lamezia</li>
+              <li>Made in South Italy</li>
+            </ul>
+          </li>
+          <li>Produzione su commessa</li>
+          <li>Certificazioni</li>
+          <li>Lavora con noi</li>
+        </ul>
+      </div>
+      <div class="sitemap-col">
+        <h3><span class="num">2</span>Le 6 Linee</h3>
+        <ul>
+          <li>Shining Oak</li>
+          <li>Linea Cera</li>
+          <li>Poro Legno</li>
+          <li>Print</li>
+          <li>Plex</li>
+          <li>Gloss</li>
+          <li>Catalogo PDF</li>
+        </ul>
+      </div>
+      <div class="sitemap-col">
+        <h3><span class="num">3</span>Supporti</h3>
+        <ul>
+          <li>Multistrato
+            <ul><li>Pioppo · Betulla · Okumé</li></ul>
+          </li>
+          <li>Listellari
+            <ul><li>Abete · Pioppo</li></ul>
+          </li>
+          <li>MDF
+            <ul><li>Std · Ignifugo · Idrofugo</li></ul>
+          </li>
+          <li>Truciolare
+            <ul><li>Std · Ignifugo · Idrofugo</li></ul>
+          </li>
+        </ul>
+      </div>
+      <div class="sitemap-col">
+        <h3><span class="num">4</span>Applicazioni</h3>
+        <ul>
+          <li>Industria del mobile</li>
+          <li>Arredo contract</li>
+          <li>Falegnameria artigiana</li>
+          <li>Porte e stipiti</li>
+          <li>Allestimenti</li>
+          <li>Studio progettazione</li>
+        </ul>
+      </div>
+      <div class="sitemap-col">
+        <h3><span class="num">5</span>Servizi & Risorse</h3>
+        <ul>
+          <li>Richiesta campioni</li>
+          <li>Consulenza tecnica</li>
+          <li>Schede tecniche PDF</li>
+          <li>Blog tecnico</li>
+          <li>Area riservata clienti</li>
+          <li>Contatti</li>
+          <li>EN version</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contatti">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="data:image/jpeg;base64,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rNu/X8ZJJsC9R0ieynMXiz0T3eHfNp3veKG01CztmCL0ypX5SoddumT14LjCW4GLc2quvIM7JtCAauinjF6we64e490ZFYXMYMMsavOXlyhSnq0PC6AFspa2Co39zKxnqnv4XbFTz/XC7GK8T8y+PU1OsozZ7dItjisvtzjsSkyYWn9HR9fyF3Tbh6J7vDvm073vPRONw7J8ywBmoecPxJBOILi7nC+9wAhO45kyBqc2548Pee6HqLHQtL67yrKmsK5Nl4YY8C16iuZpGLsLGO/YWumKUA3VZvN70w6mUSsHhfnqaPWXYwGeo/EAQsdJ54GvV9wvTPSYsZrNQ+POfsU/YoMZd5v4n7T8T96n7FBnL1V+J+0/ED+59Rb7/wAQLEN6/ifsU/Yp+4/Eq+z8T9impHVX4n7T8QyADq+p+0/EGUPRT4n7FP2H4mJBvX8TAljmvqZUDkj4n7FBGReL6mBBHV9TUJ1T8RZBdF9cKLydPz98TSUkBpwMzfmRLwcSJx8C7y/o778b6/Ud0FbPBEI0mTBphaHT8v6U+i6iZV4D93O7IgAQyVf4/wCAX//aAAwDAQICAgMCAAAQ8888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888865+88888888888888886s0AR7x2+4594+833888+/G/O+u0CS2ZjjUM6z30810Gc726ICcfV/J/8LT3/txmuPufOvOM/wD/AM67+96xnRbzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz/2gAIAQMCAT8Q/wBQmlrIFPgQGlXOl5IZ57KB8PX/AMOC9eOmea+DVh1mFiHNV05YEyfJDCmapkETM8F2M1aNmjBBLSzijG+ymZ6wNwqmw448JWfSizhpmq8naHJW2VpC8bCDAAN2ULL3QyBiwiAzxBfhjM3TovI1V5BFTbFLAWhulzcB54QFXq1gC6LzRBmSymbWFDjBKgLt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" alt="Fipan SRL">
+        <p>Fipan SRL · Produttore italiano di pannelli bilaminati decorativi. Made in South Italy. Sei linee, quattro supporti, una sola firma calabrese.</p>
+        <div class="socials">
+          <a href="#" title="Instagram">IG</a>
+          <a href="#" title="Facebook">FB</a>
+          <a href="#" title="LinkedIn">IN</a>
+          <a href="#" title="Pinterest">PT</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Sede</h4>
+        <ul>
+          <li>Contrada Bosco Amatello</li>
+          <li>88046 Lamezia Terme (CZ)</li>
+          <li>Italia</li>
+          <li><a href="#">Apri su Google Maps</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contatti</h4>
+        <ul>
+          <li><a href="tel:+390968419271">+39 0968 419271</a></li>
+          <li><a href="mailto:info@fipan.it">info@fipan.it</a></li>
+          <li><a href="#">Modulo contatti</a></li>
+          <li><a href="#">Richiedi campioni</a></li>
+          <li><a href="#">Prenota consulenza</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Brand</h4>
+        <ul>
+          <li><a href="#">Le 6 Linee</a></li>
+          <li><a href="#">Supporti tecnici</a></li>
+          <li><a href="#">Blog tecnico</a></li>
+          <li><a href="#">Area Riservata</a></li>
+          <li><a href="#">EN version</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 Fipan SRL · P.IVA 00000000000 · Privacy Policy · Cookie Policy</div>
+      <div class="footer-certs">
+        <span class="footer-cert-tag">Made in Italy</span>
+        <span class="footer-cert-tag">B2B</span>
+        <span class="footer-cert-tag">EU Compliant</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
