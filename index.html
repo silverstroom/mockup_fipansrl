@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FIPAN SRL — Pannelli decorativi bilaminati Made in South Italy</title>
+<title>FIPAN SRL — Pannelli decorativi bilaminati per l'industria del mobile | Made in South Italy</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -69,7 +69,7 @@
   .topbar .left span { margin-right: 24px; }
   .topbar .left .dot { color: var(--red); margin-right: 8px; font-size: 10px; }
 
-  /* ===== HEADER ===== */
+  /* ===== HEADER PRINCIPALE - LOGO GRANDE ===== */
   header {
     background: var(--white);
     border-bottom: 1px solid var(--gray-200);
@@ -78,16 +78,30 @@
     background: rgba(255,255,255,0.97);
   }
   .header-inner {
-    padding: 22px 0;
+    padding: 24px 0;
     display: flex; align-items: center; justify-content: space-between;
+    gap: 30px;
   }
-  .logo img { height: 52px; display: block; }
-  nav ul { list-style: none; display: flex; gap: 38px; }
+  .logo {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .logo img {
+    height: 88px;
+    width: auto;
+    display: block;
+    transition: transform 0.3s ease;
+  }
+  .logo:hover img {
+    transform: scale(1.02);
+  }
+  nav ul { list-style: none; display: flex; gap: 36px; }
   nav ul li { position: relative; }
   nav ul li a {
     color: var(--gray-900); text-decoration: none;
-    font-weight: 600; font-size: 14.5px;
-    padding: 6px 0; display: inline-block;
+    font-weight: 600; font-size: 15px;
+    padding: 8px 0; display: inline-block;
     position: relative;
     transition: color 0.2s;
   }
@@ -108,6 +122,7 @@
   }
   .header-cta {
     display: flex; align-items: center; gap: 16px;
+    flex-shrink: 0;
   }
   .lang-switch {
     font-size: 12px; font-weight: 700; color: var(--gray-400);
@@ -116,15 +131,17 @@
     letter-spacing: 0.5px;
   }
   .lang-switch strong { color: var(--gray-900); }
+
   .btn-primary {
     background: var(--red); color: var(--white);
-    padding: 13px 24px; border: none; border-radius: 4px;
+    padding: 14px 26px; border: none; border-radius: 4px;
     font-weight: 700; font-family: inherit; font-size: 13.5px;
     text-decoration: none;
     text-transform: uppercase; letter-spacing: 0.8px;
     transition: all 0.25s ease;
     box-shadow: 0 2px 0 0 var(--red-dark);
     cursor: pointer;
+    white-space: nowrap;
   }
   .btn-primary:hover {
     background: var(--red-dark);
@@ -158,7 +175,7 @@
   .hero {
     background: var(--black);
     color: var(--white);
-    padding: 120px 0 140px;
+    padding: 110px 0 130px;
     position: relative;
     overflow: hidden;
   }
@@ -197,7 +214,7 @@
     50% { opacity: 0.6; transform: scale(0.85); }
   }
   .hero h1 {
-    font-size: 64px; line-height: 1.02; font-weight: 800;
+    font-size: 60px; line-height: 1.05; font-weight: 800;
     margin-bottom: 28px; letter-spacing: -2px;
   }
   .hero h1 .accent { color: var(--red); }
@@ -227,22 +244,24 @@
     font-size: 22px; font-weight: 800; margin-bottom: 24px;
     line-height: 1.3; letter-spacing: -0.5px;
   }
-  .hero-card .swatch-grid {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+  .hero-card .stat-row {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
     margin-bottom: 24px;
   }
-  .hero-card .swatch {
-    aspect-ratio: 1; border-radius: 6px;
-    position: relative; overflow: hidden;
-    transition: transform 0.3s ease;
-    cursor: pointer;
+  .hero-card .stat-box {
+    padding: 18px;
+    background: var(--gray-50);
+    border-radius: 6px;
+    border-left: 3px solid var(--red);
   }
-  .hero-card .swatch:hover { transform: scale(1.05); }
-  .hero-card .swatch-label {
-    position: absolute; bottom: 6px; left: 8px;
-    color: var(--white); font-size: 9px; font-weight: 700;
-    letter-spacing: 0.8px; text-transform: uppercase;
-    text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+  .hero-card .stat-box .num {
+    font-size: 32px; font-weight: 800; color: var(--gray-900);
+    line-height: 1; margin-bottom: 4px; letter-spacing: -1px;
+  }
+  .hero-card .stat-box .num .accent { color: var(--red); }
+  .hero-card .stat-box .label {
+    font-size: 11px; color: var(--gray-500); font-weight: 700;
+    text-transform: uppercase; letter-spacing: 1px;
   }
   .hero-card .meta {
     font-size: 13px; color: var(--gray-500);
@@ -250,41 +269,6 @@
     line-height: 1.6;
   }
   .hero-card .meta strong { color: var(--gray-900); }
-
-  /* SWATCH STYLES — più realistici */
-  .sw-shining {
-    background:
-      linear-gradient(105deg, rgba(255,255,255,0.5) 0%, transparent 30%, transparent 70%, rgba(255,255,255,0.3) 100%),
-      repeating-linear-gradient(88deg, #6B4F2E 0 2px, #8B6A3F 2px 8px, #6B4F2E 8px 14px),
-      #8B6A3F;
-  }
-  .sw-cera {
-    background:
-      radial-gradient(circle at 30% 30%, rgba(255,255,255,0.4), transparent 40%),
-      linear-gradient(135deg, #EFE5D2 0%, #D4C7B0 100%);
-  }
-  .sw-poro {
-    background:
-      repeating-linear-gradient(90deg, transparent 0 2px, rgba(0,0,0,0.18) 2px 3px),
-      repeating-linear-gradient(90deg, transparent 0 30px, rgba(0,0,0,0.08) 30px 32px),
-      linear-gradient(135deg, #5E4129 0%, #2E1F12 100%);
-  }
-  .sw-print {
-    background:
-      linear-gradient(135deg, var(--red) 0%, transparent 35%),
-      linear-gradient(225deg, #2A2A2A 0%, transparent 50%),
-      conic-gradient(from 45deg at 70% 30%, #1A1A1A, #3D3D3D, #1A1A1A);
-  }
-  .sw-plex {
-    background:
-      linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.7) 50%, transparent 70%),
-      linear-gradient(135deg, #F5F5F7 0%, #C5C5CC 100%);
-  }
-  .sw-gloss {
-    background:
-      linear-gradient(135deg, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0) 25%, rgba(255,255,255,0) 75%, rgba(255,255,255,0.4) 100%),
-      linear-gradient(45deg, #050505 0%, #1A1A1A 50%, #050505 100%);
-  }
 
   /* ===== STATS BAR ===== */
   .stats {
@@ -338,11 +322,11 @@
   }
   .section-header.left p.lead { margin: 0; }
 
-  /* ===== 6 LINEE GRID ===== */
-  .lines-grid {
+  /* ===== FAMIGLIE DECORI GRID ===== */
+  .decor-families-grid {
     display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px;
   }
-  .line-card {
+  .family-card {
     position: relative;
     aspect-ratio: 0.95;
     border-radius: 8px; overflow: hidden;
@@ -351,39 +335,39 @@
                 box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
     box-shadow: 0 8px 24px rgba(0,0,0,0.06);
   }
-  .line-card:hover {
+  .family-card:hover {
     transform: translateY(-8px);
     box-shadow: 0 30px 60px rgba(0,0,0,0.18);
   }
-  .line-card .visual {
+  .family-card .visual {
     position: absolute; inset: 0;
     transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
   }
-  .line-card:hover .visual { transform: scale(1.06); }
-  .line-card .overlay {
+  .family-card:hover .visual { transform: scale(1.06); }
+  .family-card .overlay {
     position: absolute; inset: 0;
     background: linear-gradient(to bottom, transparent 40%, rgba(0,0,0,0.35) 65%, rgba(0,0,0,0.92) 100%);
   }
-  .line-card .content {
+  .family-card .content {
     position: absolute; left: 32px; right: 32px; bottom: 32px;
     color: var(--white); z-index: 2;
   }
-  .line-card .num-tag {
-    display: inline-block;
+  .family-card .num-tag {
+    display: inline-flex; align-items: center; gap: 6px;
     background: var(--red); color: var(--white);
     padding: 5px 12px; font-size: 10.5px; font-weight: 700;
     letter-spacing: 1.8px; margin-bottom: 14px;
     border-radius: 3px;
   }
-  .line-card h3 {
+  .family-card h3 {
     font-size: 28px; font-weight: 800; letter-spacing: -0.5px;
     margin-bottom: 8px; line-height: 1.1;
   }
-  .line-card p {
+  .family-card p {
     font-size: 14.5px; opacity: 0.9; line-height: 1.5;
     color: rgba(255,255,255,0.92);
   }
-  .line-card .arrow {
+  .family-card .arrow {
     position: absolute; top: 24px; right: 24px; z-index: 3;
     width: 44px; height: 44px; border-radius: 50%;
     background: rgba(255,255,255,0.15);
@@ -394,48 +378,47 @@
     font-size: 16px; font-weight: 600;
     transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   }
-  .line-card:hover .arrow {
+  .family-card:hover .arrow {
     background: var(--red); border-color: var(--red);
     transform: rotate(-45deg) scale(1.05);
   }
 
-  /* Stili visivi linee */
-  .v-shining {
+  /* Stili visivi famiglie decori */
+  .v-rovere {
     background:
-      linear-gradient(95deg, rgba(255,255,255,0.55) 0%, transparent 25%, transparent 75%, rgba(255,255,255,0.3) 100%),
+      linear-gradient(95deg, rgba(255,255,255,0.4) 0%, transparent 25%, transparent 75%, rgba(255,255,255,0.2) 100%),
       repeating-linear-gradient(89deg, #5E3F1F 0 2px, #8B6A3F 2px 7px, #6B4F2E 7px 12px),
       #8B6A3F;
   }
-  .v-cera {
+  .v-materici {
+    background:
+      radial-gradient(circle at 30% 30%, rgba(255,255,255,0.18), transparent 45%),
+      radial-gradient(circle at 70% 70%, rgba(0,0,0,0.15), transparent 50%),
+      linear-gradient(135deg, #8A8378 0%, #5E5750 100%);
+  }
+  .v-lucidi {
+    background:
+      linear-gradient(135deg, rgba(255,255,255,0.65) 0%, rgba(255,255,255,0) 22%, rgba(255,255,255,0) 78%, rgba(255,255,255,0.45) 100%),
+      linear-gradient(45deg, #050505 0%, #1A1A1A 50%, #050505 100%);
+  }
+  .v-pietra {
     background:
       radial-gradient(circle at 25% 30%, rgba(255,255,255,0.45), transparent 45%),
-      radial-gradient(circle at 75% 70%, rgba(0,0,0,0.06), transparent 45%),
-      linear-gradient(135deg, #EFE5D2 0%, #C9BAA0 100%);
+      radial-gradient(circle at 75% 60%, rgba(0,0,0,0.08), transparent 50%),
+      linear-gradient(135deg, #C9C0B0 0%, #9B9285 100%);
   }
-  .v-poro {
+  .v-fantasia {
     background:
-      repeating-linear-gradient(91deg, transparent 0 2px, rgba(0,0,0,0.22) 2px 3px),
-      repeating-linear-gradient(91deg, transparent 0 28px, rgba(255,255,255,0.06) 28px 30px),
-      linear-gradient(135deg, #5E4129 0%, #2E1F12 100%);
-  }
-  .v-print {
-    background:
-      linear-gradient(135deg, transparent 40%, rgba(227,6,19,0.5) 70%, transparent 100%),
+      linear-gradient(135deg, transparent 40%, rgba(227,6,19,0.4) 70%, transparent 100%),
       linear-gradient(225deg, transparent 30%, rgba(255,255,255,0.08) 60%, transparent 100%),
       conic-gradient(from 45deg at 60% 40%, #1A1A1A, #3D3D3D, #1A1A1A, #2A2A2A);
   }
-  .v-plex {
+  .v-monocromatici {
     background:
-      linear-gradient(115deg, transparent 25%, rgba(255,255,255,0.65) 45%, rgba(255,255,255,0.2) 55%, transparent 75%),
-      linear-gradient(135deg, #F8F8FA 0%, #B8B8C0 100%);
-  }
-  .v-gloss {
-    background:
-      linear-gradient(135deg, rgba(255,255,255,0.65) 0%, rgba(255,255,255,0) 22%, rgba(255,255,255,0) 78%, rgba(255,255,255,0.45) 100%),
-      linear-gradient(45deg, #030303 0%, #1F1F1F 50%, #030303 100%);
+      linear-gradient(115deg, #FAFAFA 0%, #FAFAFA 33%, #444444 33%, #444444 66%, #1A1A1A 66%, #1A1A1A 100%);
   }
 
-  /* ===== SISTEMA DECORO × SUPPORTO ===== */
+  /* ===== SUPPORTI TECNICI ===== */
   .system-section {
     background: var(--gray-50);
     position: relative;
@@ -454,14 +437,14 @@
   }
   .system-text ul { list-style: none; }
   .system-text ul li {
-    padding: 18px 0 18px 36px;
+    padding: 16px 0 16px 36px;
     border-bottom: 1px solid var(--gray-200);
     position: relative;
     font-weight: 600; font-size: 15px;
     color: var(--gray-900);
   }
   .system-text ul li::before {
-    content: ''; position: absolute; left: 0; top: 24px;
+    content: ''; position: absolute; left: 0; top: 22px;
     width: 24px; height: 2px; background: var(--red);
   }
   .system-text ul li:last-child { border-bottom: none; }
@@ -471,62 +454,43 @@
     margin-top: 4px;
   }
 
-  /* Matrice visiva supporti × decori */
-  .matrix-card {
+  .supports-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+  }
+  .support-card {
     background: var(--white);
-    padding: 36px;
-    border-radius: 12px;
-    box-shadow: 0 30px 80px rgba(0,0,0,0.08);
+    padding: 26px;
+    border-radius: 8px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.06);
     border: 1px solid var(--gray-200);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    overflow: hidden;
   }
-  .matrix-title {
+  .support-card::before {
+    content: ''; position: absolute; left: 0; top: 0;
+    width: 4px; height: 100%; background: var(--red);
+    transform: scaleY(0); transform-origin: top;
+    transition: transform 0.3s ease;
+  }
+  .support-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.1);
+  }
+  .support-card:hover::before { transform: scaleY(1); }
+  .support-card .num {
+    display: inline-block;
     font-size: 11px; font-weight: 700; color: var(--red);
-    text-transform: uppercase; letter-spacing: 2.5px;
-    margin-bottom: 6px;
+    margin-bottom: 8px; letter-spacing: 2px;
   }
-  .matrix-card h4 {
-    font-size: 22px; font-weight: 800; margin-bottom: 28px;
-    letter-spacing: -0.5px;
+  .support-card h3 {
+    font-size: 19px; font-weight: 800;
+    margin-bottom: 8px; letter-spacing: -0.3px;
   }
-  .matrix-table {
-    display: grid;
-    grid-template-columns: 1.4fr repeat(4, 1fr);
-    gap: 1px;
-    background: var(--gray-200);
-    border-radius: 8px; overflow: hidden;
-    font-size: 12.5px;
+  .support-card p {
+    font-size: 13.5px; color: var(--gray-500);
+    line-height: 1.55;
   }
-  .matrix-table > div {
-    background: var(--white);
-    padding: 14px 12px;
-    text-align: center;
-  }
-  .matrix-table .head {
-    background: var(--gray-900); color: var(--white);
-    font-weight: 700; font-size: 11.5px;
-    letter-spacing: 0.5px; text-transform: uppercase;
-    padding: 16px 10px;
-  }
-  .matrix-table .row-label {
-    background: var(--gray-100); color: var(--gray-900);
-    text-align: left; font-weight: 700; font-size: 13px;
-    padding: 14px 16px;
-  }
-  .matrix-table .row-label small {
-    display: block; font-weight: 500;
-    color: var(--gray-500); font-size: 11px;
-    margin-top: 2px;
-  }
-  .matrix-table .check { color: var(--red); font-weight: 800; font-size: 16px; }
-  .matrix-table .dash { color: var(--gray-300); font-weight: 600; }
-  .matrix-legend {
-    margin-top: 18px; font-size: 12px; color: var(--gray-500);
-    display: flex; justify-content: space-between; align-items: center;
-  }
-  .matrix-legend .key {
-    display: inline-flex; align-items: center; gap: 6px;
-  }
-  .matrix-legend .key .check { font-size: 14px; }
 
   /* ===== APPLICAZIONI ===== */
   .applications-grid {
@@ -611,6 +575,11 @@
     font-size: 26px; font-weight: 800;
     margin-bottom: 18px; line-height: 1.15;
     letter-spacing: -0.5px;
+  }
+  .target .target-example {
+    font-size: 13px; color: var(--red); font-weight: 700;
+    margin-bottom: 14px;
+    text-transform: uppercase; letter-spacing: 1px;
   }
   .target p {
     font-size: 14.5px; color: var(--gray-500);
@@ -852,9 +821,12 @@
     border-bottom: 1px solid rgba(255,255,255,0.08);
   }
   .footer-brand img {
-    height: 52px; margin-bottom: 24px;
+    height: 76px;
+    width: auto;
+    margin-bottom: 24px;
     background: var(--white);
-    padding: 10px 14px; border-radius: 4px;
+    padding: 12px 18px;
+    border-radius: 6px;
   }
   .footer-brand p {
     font-size: 14.5px; line-height: 1.7;
@@ -919,27 +891,27 @@
   <div class="container topbar-inner">
     <div class="left">
       <span><span class="dot">●</span>Produzione su commessa</span>
-      <span>Lamezia Terme · Calabria · Made in Italy</span>
+      <span>Lamezia Terme · Calabria · Made in South Italy</span>
     </div>
     <div class="right">
       <a href="#">Area Riservata</a>
-      <a href="#">Listino PDF</a>
+      <a href="#">Catalogo PDF</a>
       <a href="tel:+390968419271">+39 0968 419271</a>
     </div>
   </div>
 </div>
 
-<!-- HEADER -->
+<!-- HEADER CON LOGO GRANDE -->
 <header>
   <div class="container header-inner">
-    <div class="logo">
-      <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/7QCEUGhvdG9zaG9wIDMuMAA4QklNBAQAAAAAAGgcAigAYkZCTUQwYTAwMGFlYTAxMDAwMGE3MDQwMDAwZTQwNjAwMDAyMDA5MDAwMGZlMDkwMDAwM2YwYzAwMDBiZTBmMDAwMGZhMTAwMDAwOWIxMjAwMDA2ZjEzMDAwMGQxMTcwMDAwAP/bAIQABQYGCwgLCwsLCw0LCwsNDg4NDQ4ODw0ODg4NDxAQEBEREBAQEA8TEhMPEBETFBQTERMWFhYTFhUVFhkWGRYWEgEFBQUKBwoICQkICwgKCAsKCgkJCgoMCQoJCgkMDQsKCwsKCw0MCwsICwsMDAwNDQwMDQoLCg0MDQ0MExQTExOc/8IAEQgBQAFAAwEiAAIRAQMRAf/EALUAAQACAwEBAQAAAAAAAAAAAAAFBwEEBgMCCBAAAQMCAgYGBQoFBQAAAAAAAQACAwQRBRIQEyExM1EUIjJBYYEGIHGRsRUjJDBQUnBygsFAQpCh0RY0U2LhEQABAgIHBwEHBQAAAAAAAAABAAIQEQMSITEyUZEiM0FhcXKxgRMgUKHB0fAwQlKQkhIBAAIABAQGAgIDAQAAAAAAAQARITFBURBhcfCBkaGxwdHh8SBQMHCQQP/aAAwDAQACAAMAAAABuUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA0MfW+4vV897vnI9N9a2wPvwAAAAAAAAAAAAAAAfP1Wvnt/fCp2P7bn/qS3CG+rL5n00um7D8+Xh7xEmVr6xllKVeMtdTg9f00bEUpbpvKi0vjcupS3TZ8rDY5L2jOuUrKeEvaxrbEHsqUktectlinPTQuRV1o5+A9NQABxnQyHx71DN9fwmMWPyUX3v15VtP7fK4dJ2fEdu9lR25UfjK8v2HH7Gj11n8x03M7fN8fedGXn8bNO+Hvra83M89LxBcdfdrVWzBMdVymtPXjscT20lwVDGzF2JZNbfefaMkrlpq5Nnn8vj72YA+PsMZy47QmeP8AnNpa3Dd7nFe+Vk8DjPZaXGdub2+fWFR25UetN8vZtZXx4S/jXtqVX7xHH3nRd6eUnTuvseuvMdBNdokOM4WtZyF0etlIqyOWz8adyUPbvrG1F2PG9p4y0DFXDTz5n7Ar+z9mE8Zzkeu2IKs7C4Gwvjag+i5md+9Xzra1uRz4cttarGbH3Kx7v6xzERakRjPn7SzOInymxA+8uZifKbMQXtLmYLM4IlLGIJOn1EfE0fMD6TRmB+5sRPhOiD9JgQv3LmIbMwIZMmQzjleVtTxwq767jwxn06CJls4DIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/9oACAEBAAEFAv6VctQyNOxZgXywEzFYymSNf9hE2VXiaJvoAuixwUcjozR4gJPsHEqu5Auvk+UqSlkjUceVQVIcq2g1eilzatYhUyMk6dMunTLDKh8jsRqXxv6bMoDdk9ZKH9OmXTplTYrtWJVJib06ZUtc/WKU2b06ZU+IPD0+tlzUVVI+X6irw0PTIsignMSa5sgqKXJop6rKjhrTJoxPjJuFPcKGidAcW4ipuHU8SKPWOqqF0AWHvzRYhLnltopZdZHN2NGGVOdsnaw/jevLOIyDdT04kT2FhilMZimEgqaTRRyOvoxPjLWOWFEmPFuIqbh1PEjeWOnq3zaKf6PT3uqKDOxYRKpuwmx3EMpidOQX4fxkHA6Mw9Sv309SY01wcJoRIJYjGWPLDBUCRVFJnUEIjGjE+Mo8Ljc2npxCMW4ipuHU8SJmsd8kPVPhbWHFpbNUNU+IKll1ck3YWFC7qqDUvWH8auCp2RaGtj1UV8tV21Xt2KGcxmOQSCSMPE8BiQNlT1Wf1MU4yh7CxbiKm4dTxKPi6K6XWSgXXyQ1VtLqCoJdZTrCeJX02uYsP400+qLC106ijytY8PFY4NdHK2QTR526I5CwwziQOaHKopjHoYZrZplmmR1hWV6vKs0yOsKyvV5VaRWkWaZZplaRWkWaZHWlZXr50LK9DWBZpllkQEgRMpQ1oWaZfOoGUI60oa0aKyn0tcWmnqRJoZSNa77Cno0RbQDZU1Vn+xXMDkaFhXQGqOkYz+gF/9oACAEDAAE/Afwha0uNgCTyG1NwqoO3Uu+HxUtNJF243N9o/f8AgaKkdUvDG+Z5DmoWU9DZmZrHd5cesVWYrHCzM1wkJ7IBuqPGmVJ1czA3Nuvta7w296xrDmUxa9hsH/ycvZ/1VHSOqX5GkA2J2+C/05N99nvP+EMMeZjT3bmAvfu3XVdhj6QNLy05tgso/R+V7WuD2dYA7z3+SnwKeIF2x9t+U7fcqeAzPbG3e5S4BMxrnZmnKCbC99nkgL2HNSej8zWl12usL2F7n+yocPfVlwYQMu03VbRupXZHEE2vs9SnqHwODmOyn4+3wU0zpXF7zcnTNUPly53F2QWbfkvR/wD3H6HfsqpkzsupkEfO7c11Ql5rnax2ZwDgSBa9hbcvSXsw/mPwUebUNydrVjL7cuxUYlEY15BftvbksIpw6oqJR2Wuc1nmf8KKoEj5o/8AjIB/UFV0+onczk7Z7DtCLw0Ak2Gwe9U1HqKiVzR1JW3HgQdo/vdekXHb+QfE/U+j5+f/AEO/ZY/UvjEWreW3Lr5T7Fgjy6pDnG5Idclekh6sP5j8EJclOHA7WxXHtDVLjFRIC0yWB32ACwqIQQMubEjO7z/8VLiNM+QiPY+Tects1vFY/AM0Mo5hrviP3WKu+jy7e4fELCa/pEYzHrs2O8eR8/isad9JYWjN1N3v3ePJVDbEbTtAPW7Q8Cq88iXDMdp/lP3R4d6kb1IjbZY7f1H1rom6uibrMeejMeejMeazHmgbK+m/4G//2gAIAQIAAT8B/CG61zfvJrwdxv8AwMj8gunF0m210yEk8k+At2tN1Tyl2w93epH5BddKbyK1wy5u5Ryh+7uRqgO4ptS0+Cc7KLoVIPPQKlp5qSUM396jkzi49RzQ7YUG5d2lrQN3eqrs+aYWjtC6ktq9m5Um9yPaN+aktfq7lO7qtHPei2waeaY7M2/grXT5MzRzCpez5+odFtNT2fNUzAb3CqB1PcqTe5Wu7z/dCBo7lMczj7k+J4G3cFTO7Q81D2gpo8p8CqfsH2pqjQ3lHRdW9Wytotot9RZW/Ar/2gAIAQEBBj8C/qr2nAKwOPyWA6q2bVNpB+B1aP8A19vctBHoptMiqr7HfI/AfZtuGL7QmAD6rabJc1UpLRn91WZazxBtfFKEmuIEgt4VvCnVnTsQDXECS3hTSbyAngPMg4rGVjKlSf6gA0ycfCxlNrOm02Qd0K3hQrum3jA7ZvKaC8kfozZY7yrb+K5ZLMKbcPiFV2HwmvbgvI+0T0EAazbeqcSQZ5IdsGdoVJ3FNbmUDOYg3lZojk2yLXcvmndDGob2+E7qfKZ+cP0GzuMMnZqRUwrNFWZpCrePET0EMR1KMzPaQ7YM7QqTuKDheFtXDKEzkTrCm7ZfWDmeoTuhg4/xvQcOCcRcTPVM/OELPeb0WbVMK3VSKmFkclNt/lc+MT0EAdq0Zqq3OdqHbBnaFSdxQbmViapuNblwTWZ26Qk02HlBrtehTu0weDcWot4cOkGfnBMmCWA7YGSrUfHgLtIPcbKSs6Vu1fYm1r5CaoO/6QaYcuIUwpFcs1MKRxefcPQQb2iA7YM7QqTuKo+6LshYPSGMoWzBhPiGkH0g7tVmJt0GfnBNmNk/uyQNFdI1yLuUPbATLXumM2zQIuKoSbAH/RTaZhERmFzyUipi1viAsbqsLdVhbqsDFu6NYW6rC3VYGLd0aws1WBiwMWFuqwt1W7o1u6NYW6q1jFu6NYGard0awMWFuq3dGsDFhZqrGMHqsLdVhZqsLNVgZqsLNYVx6xmFk6FbQZfA5s0VtkZOxefgtomuIV5U7zz/AKAv/9oACAEBAgE/If8AlX5HGvlnPjt90PxSe94s8yG0Xk3/AEQC1oIiq0a6ntrEVqq6uLwRUFroTHROaJaLyvmVtGm9tP8AQuzbjd+BrHdGcBAVyQw61F1eftKt6vSAYCYW9vtFvzgzfx4Z6vM+L51wV5VBznYn1OxPqArEFX1lVNWje2dyfUd5aS86hMAAYYA9J2Z9QL5qfiIgynCmFdSDculHM2fmdmfUrjosNa5PnwRRgjHlOxPqXaNhbS9fCDZcKJUEZb9Is4XY1s/4Qkza0/PnMSCu6opu8/kc5eykzPhI9sbUa/hw3Luz/SJgYti6nQv8ZFCgD4vCVMiGbR5z0T3eHfNp3veYy1hXtGSWaswp4PexbfB6TDux8M/WCboyxenDcpxdGDOzbQ4YibfP8cp3rdPce7/AaDNx2qoAsbGG3kZfBiAaSebg0ZdvFqJTYdfmfXA9WLme7+Mgu09YrIrZt6G89E93h3zad73lKltl5SrEZgCi+Gx3A88h7RSVzcXxl06HX9Dhmvdgzs20IhuynJ185nnLzNSZiAHqnuPdFrOYyhOTfATATz4LXD1z3iNOJmbcyGksZTs2molEejowQ9JCdnP5HKFkzWaflKWYrNu/X8ZJJsC9R0ieynMXiz0T3eHfNp3veKG01CztmCL0ypX5SoddumT14LjCW4GLc2quvIM7JtCAauinjF6we64e490ZFYXMYMMsavOXlyhSnq0PC6AFspa2Co39zKxnqnv4XbFTz/XC7GK8T8y+PU1OsozZ7dItjisvtzjsSkyYWn9HR9fyF3Tbh6J7vDvm073vPRONw7J8ywBmoecPxJBOILi7nC+9wAhO45kyBqc2548Pee6HqLHQtL67yrKmsK5Nl4YY8C16iuZpGLsLGO/YWumKUA3VZvN70w6mUSsHhfnqaPWXYwGeo/EAQsdJ54GvV9wvTPSYsZrNQ+POfsU/YoMZd5v4n7T8T96n7FBnL1V+J+0/ED+59Rb7/wAQLEN6/ifsU/Yp+4/Eq+z8T9impHVX4n7T8QyADq+p+0/EGUPRT4n7FP2H4mJBvX8TAljmvqZUDkj4n7FBGReL6mBBHV9TUJ1T8RZBdF9cKLydPz98TSUkBpwMzfmRLwcSJx8C7y/o778b6/Ud0FbPBEI0mTBphaHT8v6U+i6iZV4D93O7IgAQyVf4/wCAX//aAAwDAQICAgMCAAAQ8888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888865+88888888888888886s0AR7x2+4594+833888+/G/O+u0CS2ZjjUM6z30810Gc726ICcfV/J/8LT3/txmuPufOvOM/wD/AM67+96xnRbzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz/2gAIAQMCAT8Q/wBQmlrIFPgQGlXOl5IZ57KB8PX/AMOC9eOmea+DVh1mFiHNV05YEyfJDCmapkETM8F2M1aNmjBBLSzijG+ymZ6wNwqmw448JWfSizhpmq8naHJW2VpC8bCDAAN2ULL3QyBiwiAzxBfhjM3TovI1V5BFTbFLAWhulzcB54QFXq1gC6LzRBmSymbWFDjBKgLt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" alt="Fipan SRL — Pannelli decorativi bilaminati">
-    </div>
+    <a href="#" class="logo">
+      <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/7QCEUGhvdG9zaG9wIDMuMAA4QklNBAQAAAAAAGgcAigAYkZCTUQwYTAwMGFlYTAxMDAwMGE3MDQwMDAwZTQwNjAwMDAyMDA5MDAwMGZlMDkwMDAwM2YwYzAwMDBiZTBmMDAwMGZhMTAwMDAwOWIxMjAwMDA2ZjEzMDAwMGQxMTcwMDAwAP/bAIQABQYGCwgLCwsLCw0LCwsNDg4NDQ4ODw0ODg4NDxAQEBEREBAQEA8TEhMPEBETFBQTERMWFhYTFhUVFhkWGRYWEgEFBQUKBwoICQkICwgKCAsKCgkJCgoMCQoJCgkMDQsKCwsKCw0MCwsICwsMDAwNDQwMDQoLCg0MDQ0MExQTExOc/8IAEQgBQAFAAwEiAAIRAQMRAf/EALUAAQACAwEBAQAAAAAAAAAAAAAFBwEEBgMCCBAAAQMCAgYGBQoFBQAAAAAAAQACAwQRBRIQEyExM1EUIjJBYYEGIHGRsRUjJDBQUnBygsFAQpCh0RY0U2LhEQABAgIHBwEHBQAAAAAAAAABAAIQEQMSITEyUZEiM0FhcXKxgRMgUKHB0fAwQlKQkhIBAAIABAQGAgIDAQAAAAAAAQARITFBURBhcfCBkaGxwdHh8SBQMHCQQP/aAAwDAQACAAMAAAABuUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA0MfW+4vV897vnI9N9a2wPvwAAAAAAAAAAAAAAAfP1Wvnt/fCp2P7bn/qS3CG+rL5n00um7D8+Xh7xEmVr6xllKVeMtdTg9f00bEUpbpvKi0vjcupS3TZ8rDY5L2jOuUrKeEvaxrbEHsqUktectlinPTQuRV1o5+A9NQABxnQyHx71DN9fwmMWPyUX3v15VtP7fK4dJ2fEdu9lR25UfjK8v2HH7Gj11n8x03M7fN8fedGXn8bNO+Hvra83M89LxBcdfdrVWzBMdVymtPXjscT20lwVDGzF2JZNbfefaMkrlpq5Nnn8vj72YA+PsMZy47QmeP8AnNpa3Dd7nFe+Vk8DjPZaXGdub2+fWFR25UetN8vZtZXx4S/jXtqVX7xHH3nRd6eUnTuvseuvMdBNdokOM4WtZyF0etlIqyOWz8adyUPbvrG1F2PG9p4y0DFXDTz5n7Ar+z9mE8Zzkeu2IKs7C4Gwvjag+i5md+9Xzra1uRz4cttarGbH3Kx7v6xzERakRjPn7SzOInymxA+8uZifKbMQXtLmYLM4IlLGIJOn1EfE0fMD6TRmB+5sRPhOiD9JgQv3LmIbMwIZMmQzjleVtTxwq767jwxn06CJls4DIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/9oACAEBAAEFAv6VctQyNOxZgXywEzFYymSNf9hE2VXiaJvoAuixwUcjozR4gJPsHEqu5Auvk+UqSlkjUceVQVIcq2g1eilzatYhUyMk6dMunTLDKh8jsRqXxv6bMoDdk9ZKH9OmXTplTYrtWJVJib06ZUtc/WKU2b06ZU+IPD0+tlzUVVI+X6irw0PTIsignMSa5sgqKXJop6rKjhrTJoxPjJuFPcKGidAcW4ipuHU8SKPWOqqF0AWHvzRYhLnltopZdZHN2NGGVOdsnaw/jevLOIyDdT04kT2FhilMZimEgqaTRRyOvoxPjLWOWFEmPFuIqbh1PEjeWOnq3zaKf6PT3uqKDOxYRKpuwmx3EMpidOQX4fxkHA6Mw9Sv309SY01wcJoRIJYjGWPLDBUCRVFJnUEIjGjE+Mo8Ljc2npxCMW4ipuHU8SJmsd8kPVPhbWHFpbNUNU+IKll1ck3YWFC7qqDUvWH8auCp2RaGtj1UV8tV21Xt2KGcxmOQSCSMPE8BiQNlT1Wf1MU4yh7CxbiKm4dTxKPi6K6XWSgXXyQ1VtLqCoJdZTrCeJX02uYsP400+qLC106ijytY8PFY4NdHK2QTR526I5CwwziQOaHKopjHoYZrZplmmR1hWV6vKs0yOsKyvV5VaRWkWaZZplaRWkWaZHWlZXr50LK9DWBZpllkQEgRMpQ1oWaZfOoGUI60oa0aKyn0tcWmnqRJoZSNa77Cno0RbQDZU1Vn+xXMDkaFhXQGqOkYz+gF/9oACAEDAAE/Afwha0uNgCTyG1NwqoO3Uu+HxUtNJF243N9o/f8AgaKkdUvDG+Z5DmoWU9DZmZrHd5cesVWYrHCzM1wkJ7IBuqPGmVJ1czA3Nuvta7w296xrDmUxa9hsH/ycvZ/1VHSOqX5GkA2J2+C/05N99nvP+EMMeZjT3bmAvfu3XVdhj6QNLy05tgso/R+V7WuD2dYA7z3+SnwKeIF2x9t+U7fcqeAzPbG3e5S4BMxrnZmnKCbC99nkgL2HNSej8zWl12usL2F7n+yocPfVlwYQMu03VbRupXZHEE2vs9SnqHwODmOyn4+3wU0zpXF7zcnTNUPly53F2QWbfkvR/wD3H6HfsqpkzsupkEfO7c11Ql5rnax2ZwDgSBa9hbcvSXsw/mPwUebUNydrVjL7cuxUYlEY15BftvbksIpw6oqJR2Wuc1nmf8KKoEj5o/8AjIB/UFV0+onczk7Z7DtCLw0Ak2Gwe9U1HqKiVzR1JW3HgQdo/vdekXHb+QfE/U+j5+f/AEO/ZY/UvjEWreW3Lr5T7Fgjy6pDnG5Idclekh6sP5j8EJclOHA7WxXHtDVLjFRIC0yWB32ACwqIQQMubEjO7z/8VLiNM+QiPY+Tects1vFY/AM0Mo5hrviP3WKu+jy7e4fELCa/pEYzHrs2O8eR8/isad9JYWjN1N3v3ePJVDbEbTtAPW7Q8Cq88iXDMdp/lP3R4d6kb1IjbZY7f1H1rom6uibrMeejMeejMeazHmgbK+m/4G//2gAIAQIAAT8B/CG61zfvJrwdxv8AwMj8gunF0m210yEk8k+At2tN1Tyl2w93epH5BddKbyK1wy5u5Ryh+7uRqgO4ptS0+Cc7KLoVIPPQKlp5qSUM396jkzi49RzQ7YUG5d2lrQN3eqrs+aYWjtC6ktq9m5Um9yPaN+aktfq7lO7qtHPei2waeaY7M2/grXT5MzRzCpez5+odFtNT2fNUzAb3CqB1PcqTe5Wu7z/dCBo7lMczj7k+J4G3cFTO7Q81D2gpo8p8CqfsH2pqjQ3lHRdW9Wytotot9RZW/Ar/2gAIAQEBBj8C/qr2nAKwOPyWA6q2bVNpB+B1aP8A19vctBHoptMiqr7HfI/AfZtuGL7QmAD6rabJc1UpLRn91WZazxBtfFKEmuIEgt4VvCnVnTsQDXECS3hTSbyAngPMg4rGVjKlSf6gA0ycfCxlNrOm02Qd0K3hQrum3jA7ZvKaC8kfozZY7yrb+K5ZLMKbcPiFV2HwmvbgvI+0T0EAazbeqcSQZ5IdsGdoVJ3FNbmUDOYg3lZojk2yLXcvmndDGob2+E7qfKZ+cP0GzuMMnZqRUwrNFWZpCrePET0EMR1KMzPaQ7YM7QqTuKDheFtXDKEzkTrCm7ZfWDmeoTuhg4/xvQcOCcRcTPVM/OELPeb0WbVMK3VSKmFkclNt/lc+MT0EAdq0Zqq3OdqHbBnaFSdxQbmViapuNblwTWZ26Qk02HlBrtehTu0weDcWot4cOkGfnBMmCWA7YGSrUfHgLtIPcbKSs6Vu1fYm1r5CaoO/6QaYcuIUwpFcs1MKRxefcPQQb2iA7YM7QqTuKo+6LshYPSGMoWzBhPiGkH0g7tVmJt0GfnBNmNk/uyQNFdI1yLuUPbATLXumM2zQIuKoSbAH/RTaZhERmFzyUipi1viAsbqsLdVhbqsDFu6NYW6rC3VYGLd0aws1WBiwMWFuqwt1W7o1u6NYW6q1jFu6NYGard0awMWFuq3dGsDFhZqrGMHqsLdVhZqsLNVgZqsLNYVx6xmFk6FbQZfA5s0VtkZOxefgtomuIV5U7zz/AKAv/9oACAEBAgE/If8AlX5HGvlnPjt90PxSe94s8yG0Xk3/AEQC1oIiq0a6ntrEVqq6uLwRUFroTHROaJaLyvmVtGm9tP8AQuzbjd+BrHdGcBAVyQw61F1eftKt6vSAYCYW9vtFvzgzfx4Z6vM+L51wV5VBznYn1OxPqArEFX1lVNWje2dyfUd5aS86hMAAYYA9J2Z9QL5qfiIgynCmFdSDculHM2fmdmfUrjosNa5PnwRRgjHlOxPqXaNhbS9fCDZcKJUEZb9Is4XY1s/4Qkza0/PnMSCu6opu8/kc5eykzPhI9sbUa/hw3Luz/SJgYti6nQv8ZFCgD4vCVMiGbR5z0T3eHfNp3veYy1hXtGSWaswp4PexbfB6TDux8M/WCboyxenDcpxdGDOzbQ4YibfP8cp3rdPce7/AaDNx2qoAsbGG3kZfBiAaSebg0ZdvFqJTYdfmfXA9WLme7+Mgu09YrIrZt6G89E93h3zad73lKltl5SrEZgCi+Gx3A88h7RSVzcXxl06HX9Dhmvdgzs20IhuynJ185nnLzNSZiAHqnuPdFrOYyhOTfATATz4LXD1z3iNOJmbcyGksZTs2molEejowQ9JCdnP5HKFkzWaflKWYrNu/X8ZJJsC9R0ieynMXiz0T3eHfNp3veKG01CztmCL0ypX5SoddumT14LjCW4GLc2quvIM7JtCAauinjF6we64e490ZFYXMYMMsavOXlyhSnq0PC6AFspa2Co39zKxnqnv4XbFTz/XC7GK8T8y+PU1OsozZ7dItjisvtzjsSkyYWn9HR9fyF3Tbh6J7vDvm073vPRONw7J8ywBmoecPxJBOILi7nC+9wAhO45kyBqc2548Pee6HqLHQtL67yrKmsK5Nl4YY8C16iuZpGLsLGO/YWumKUA3VZvN70w6mUSsHhfnqaPWXYwGeo/EAQsdJ54GvV9wvTPSYsZrNQ+POfsU/YoMZd5v4n7T8T96n7FBnL1V+J+0/ED+59Rb7/wAQLEN6/ifsU/Yp+4/Eq+z8T9impHVX4n7T8QyADq+p+0/EGUPRT4n7FP2H4mJBvX8TAljmvqZUDkj4n7FBGReL6mBBHV9TUJ1T8RZBdF9cKLydPz98TSUkBpwMzfmRLwcSJx8C7y/o778b6/Ud0FbPBEI0mTBphaHT8v6U+i6iZV4D93O7IgAQyVf4/wCAX//aAAwDAQICAgMCAAAQ8888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888865+88888888888888886s0AR7x2+4594+833888+/G/O+u0CS2ZjjUM6z30810Gc726ICcfV/J/8LT3/txmuPufOvOM/wD/AM67+96xnRbzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz/2gAIAQMCAT8Q/wBQmlrIFPgQGlXOl5IZ57KB8PX/AMOC9eOmea+DVh1mFiHNV05YEyfJDCmapkETM8F2M1aNmjBBLSzijG+ymZ6wNwqmw448JWfSizhpmq8naHJW2VpC8bCDAAN2ULL3QyBiwiAzxBfhjM3TovI1V5BFTbFLAWhulzcB54QFXq1gC6LzRBmSymbWFDjBKgLtSlTUMcP4KGDbIbDJ6pao9r8GwcBlB6KT7TuOcG2YXTGlbVKzK7xSwaOGRWSxzb7kNLFZStl1Re8KfFDS2uunulCDxoW4+NkwkoF649BqFiTEcrwHmtTD4FVl65YHAYlYOESsyv4DK4AY2vsjbVQLopdRSKdGKpmu8JqR2YoSC5DmTDrMpmLSnUL9ZV0lia48elCZygbmdcVm7TCW3Rcm32QsIWMU42ZHOFWMG97I90TGANBxddtpjTG6iWlwzmTqYcsEwgO4DYDoaW8TEMC0wvJveHCpfARlh0i5lerCmWHSLmV6s5jz4c55waywimafGWavNi5FOmEu42vOXcuWyvDbThcv/RX/2gAIAQICAT8Q/wBQoMVo5xPRMhOh/wDCKLwN2ZmDYyJUkQZ2THZTPcgrmdnjBsCl1hO4PuICrbCtdpe0TmiSOAppp4xGsbZXlDRZEeCheFta+MWo4FC2rar3gAhdFQKBC6x/gZRZAFZCZzKXFKj2UuLdlNTC0rBPSErtL30vghTXgfBOvF8pWeJ1glhz9JR3N9JmdUuXxDcYHh7aM1HKrJRQNcEHkEyqYMm7JfyyahaN3Uwl6PmHT1mX7hBgOH6R9nCu3lBwLcVSv8AVKlfxeAf6J//aAAgBAQIBPxD/AJVm2rom30F+iPVzSg9V+ks41crvaVYFdfeH2gFB1LzbeP8ARIAAtVoAzVleLw9kaH6R9jmUU6rjwNOygWvhBKM1K80gAU1VXyGScmK2hhldD2ctv/JfG/8AFWjyjveYYbO13byhkitLfnUFNugNuWZrxmMOc+wmCca4onZ7omBbHsDz6awUbGqyqJNcBVU0/AXz4D7LYVWG9OIADaNxTBeiN0GEK1GJGQP4ZDNQth/cVgQo4CH7u6C8ou0go4j6XM8oAExHEd4im7wLM3PdBwI0K9qMuRpTgqdkNkSPnCiA6PdVMGjRq9LgUGxLGHogGgGBDgnyo022/wDhKm7XLdi3t+yLdMi2Y/D3mHcd3GXu1lxx6Q89xK1PWPt5tNeDUxPAWL7cukKIWrfkAIFcO47MuAVjRxULgIcJoYmg4OHKdj2TtG+MBeV5eLWpgAvRVFljefB+eZ+Sr2JVlfavbCWJGvQsFvikFMRpMnZINxgjuGZO775kOF1eLPnpdm0NDM9d/gmsyJ8ZWpjjABgWI2IyvqB1PcPUixdNubjqO8vLg5+Tz+HSWex1s3ny56zQBmXb2rgDNx3sbp0149x2eAVBhkElIids+vweHKdh2TtG+YAZ1rsbmENu54kDirwvkTdQjBWinNW+swKvh4wWZV4mD50zu++ZCYnZfqXp4DN1m5CjzDqRz76c5HUumevkE2gDNWiAcygHmcELJ2AvlfAUCguVufTjViCVzeziaww5sE9uTuShVHKzfk3J4Ljk7nyaT0uOTZNSU/Jdxn7NYo3Pkc7l7poKDq/Q0OPcdmXMIbeFWCwvDYsRQGxhhw8OU7DsnaN8E0NlAu9Q/ETYjdhiTVMX2S2GNL3Pw4UmEDZarXlLC7q+cx8onuDDPwivuccyEEgkrU/aPS/hB4mTw9dJiuGqrMJiHIniPjvnwU9jc7QgrceUY8DTw3u4/GEyd8OHrwZiRiZc3Lm84ZuHiGwim4ZbrdaM1C2Hk8tnYiUH2GCMPKD8OZzb+T+HYdmM77t4+HKdj2TtG+d/58afbXwMD52jZeR1VRoXZWO7HXJUg2YmHKuFwN9TqepTFgcNr1zLvOT1jhg4VPVSYJXlGxrKFiDhXSPXM5F9zgIhwtRhGVOWEmhoktlMz1lSajrL9RESFIomyZ8BdR8B2HdSxOoux2MMmelZRVsV+h8PNGEbATBnelc7gsLz0RBXNOz/AInZ/wARXmsrwIA5d/ynZ/xG7d4IRCoANJkrXXW0N0Zkijs/4nZ/xFoBjDzEdn/E2h9o8GFRRMwA4MG7diOz/iMAQ5iDGALI0QRQ5CAekdn/ABBqE2IAORABD0b7Bguj9ge3AqHaxDR28vy4oHyyezubkwRA5PZyzIZQEKRLEdyYwRmnUJv7P6JLwcRl8ILjkHjyOxHxTmFPBAyLDBE2noiD6OTXT+lrhuQ10czwjF9HaeiC3GrbC+dfExOAYAdwKt4f8Av/2Q==" alt="Fipan SRL — Pannelli decorativi bilaminati per l'industria del mobile">
+    </a>
     <nav>
       <ul>
         <li><a href="#">Azienda</a></li>
-        <li class="has-dropdown"><a href="#linee">Le 6 Linee</a></li>
-        <li class="has-dropdown"><a href="#sistema">Supporti</a></li>
+        <li class="has-dropdown"><a href="#decori">Decori</a></li>
+        <li class="has-dropdown"><a href="#supporti">Supporti</a></li>
         <li><a href="#applicazioni">Applicazioni</a></li>
         <li><a href="#blog">Blog</a></li>
         <li><a href="#contatti">Contatti</a></li>
@@ -960,25 +932,35 @@
         <span class="dot"></span>
         Produttore italiano · Bilaminato decorativo
       </div>
-      <h1>Sei <span class="accent">linee identitarie</span>.<br>Tutti i supporti.<br><span class="light">Una sola firma calabrese.</span></h1>
-      <p class="lead">Fipan è il produttore di pannelli bilaminati Made in South Italy. Sei collezioni decorative — Shining Oak, Cera, Poro Legno, Print, Plex, Gloss — combinabili su multistrato, listellare, MDF e truciolare in versione standard, ignifugo e idrofugo. Produzione su commessa, evasione veloce, mazzetta sempre aggiornata.</p>
+      <h1>Oltre <span class="accent">200 decori</span>.<br>6 supporti tecnici.<br><span class="light">Una sola firma calabrese.</span></h1>
+      <p class="lead">Fipan è il produttore italiano di pannelli bilaminati per l'industria del mobile e dell'arredamento. Realizziamo componenti semilavorati su Listellare, Multistrato Pioppo, Multistrato Okoumé, Truciolare, MDF e LSB con un'ampia gamma di decori e finiture. Affidabilità, continuità e attenzione al dettaglio al servizio dei professionisti.</p>
       <div class="hero-cta">
         <a href="#servizi" class="btn-primary">Richiedi campioni</a>
         <a href="#servizi" class="btn-secondary">Prenota una consulenza</a>
       </div>
     </div>
     <div class="hero-card">
-      <div class="hero-card-tag">Le 6 Linee Fipan</div>
-      <h3>L'ampiezza decoro × supporto in un solo brand</h3>
-      <div class="swatch-grid">
-        <div class="swatch sw-shining"><span class="swatch-label">Shining Oak</span></div>
-        <div class="swatch sw-cera"><span class="swatch-label">Cera</span></div>
-        <div class="swatch sw-poro"><span class="swatch-label">Poro Legno</span></div>
-        <div class="swatch sw-print"><span class="swatch-label">Print</span></div>
-        <div class="swatch sw-plex"><span class="swatch-label">Plex</span></div>
-        <div class="swatch sw-gloss"><span class="swatch-label">Gloss</span></div>
+      <div class="hero-card-tag">L'ampiezza Fipan in numeri</div>
+      <h3>Decori, supporti, finiture: una matrice unica al Sud</h3>
+      <div class="stat-row">
+        <div class="stat-box">
+          <div class="num"><span class="accent">200+</span></div>
+          <div class="label">Decori in catalogo</div>
+        </div>
+        <div class="stat-box">
+          <div class="num">6</div>
+          <div class="label">Supporti tecnici</div>
+        </div>
+        <div class="stat-box">
+          <div class="num">∞</div>
+          <div class="label">Combinazioni decoro × supporto</div>
+        </div>
+        <div class="stat-box">
+          <div class="num">100%</div>
+          <div class="label">Made in South Italy</div>
+        </div>
       </div>
-      <div class="meta"><strong>Disponibili</strong> in formati industriali · standard, ignifugo e idrofugo a richiesta</div>
+      <div class="meta"><strong>Produzione su commessa</strong> · spessori e dimensioni a richiesta · ignifugo e idrofugo a richiesta</div>
     </div>
   </div>
 </section>
@@ -986,140 +968,139 @@
 <!-- STATS -->
 <div class="stats">
   <div class="container stats-inner">
-    <div class="stat"><div class="num"><span class="accent">6</span></div><div class="label">Linee decorative</div></div>
-    <div class="stat"><div class="num">4</div><div class="label">Supporti tecnici</div></div>
-    <div class="stat"><div class="num">3</div><div class="label">Versioni · std · ignifugo · idrofugo</div></div>
+    <div class="stat"><div class="num"><span class="accent">200+</span></div><div class="label">Decori in catalogo</div></div>
+    <div class="stat"><div class="num">6</div><div class="label">Supporti tecnici</div></div>
+    <div class="stat"><div class="num">B2B</div><div class="label">Industria del mobile</div></div>
     <div class="stat"><div class="num">100%</div><div class="label">Made in South Italy</div></div>
   </div>
 </div>
 
-<!-- 6 LINEE -->
-<section id="linee">
+<!-- FAMIGLIE DECORI -->
+<section id="decori">
   <div class="container">
     <div class="section-header">
       <div class="section-eyebrow">Catalogo decorativo</div>
-      <h2>Le <span class="accent">6 Linee</span> Fipan</h2>
-      <p class="lead">Sei collezioni studiate per coprire l'intera gamma dei trend dell'arredo contemporaneo: dalle finiture rovere lucido alle texture poro aperto, dalle stampe digitali custom agli effetti specchianti. Ogni linea è disponibile su tutti i supporti tecnici.</p>
+      <h2>Oltre <span class="accent">200 decori</span>, 6 famiglie estetiche</h2>
+      <p class="lead">L'ampia gamma di decori Fipan è organizzata in sei famiglie estetiche per facilitare la consultazione del professionista. Dai rovere naturali alle finiture lucide, dai materici contemporanei alle stampe digitali custom: una collezione studiata per coprire ogni esigenza progettuale del settore mobile.</p>
     </div>
-    <div class="lines-grid">
-      <div class="line-card">
-        <div class="visual v-shining"></div>
+    <div class="decor-families-grid">
+      <div class="family-card">
+        <div class="visual v-rovere"></div>
         <div class="overlay"></div>
         <div class="arrow">→</div>
         <div class="content">
-          <span class="num-tag">LINEA 01</span>
-          <h3>Shining Oak</h3>
-          <p>Finitura rovere lucido. Effetto premium per cucine e showroom.</p>
+          <span class="num-tag">FAMIGLIA · 30+ DECORI</span>
+          <h3>Rovere e Legni Naturali</h3>
+          <p>Venature autentiche per cucine, soggiorni, armadi.</p>
         </div>
       </div>
-      <div class="line-card">
-        <div class="visual v-cera"></div>
+      <div class="family-card">
+        <div class="visual v-materici"></div>
         <div class="overlay"></div>
         <div class="arrow">→</div>
         <div class="content">
-          <span class="num-tag">LINEA 02</span>
-          <h3>Linea Cera</h3>
-          <p>Finitura cerata opaca. Tatto morbido, eleganza minimal.</p>
+          <span class="num-tag">FAMIGLIA · 40+ DECORI</span>
+          <h3>Materici</h3>
+          <p>Cemento, terre, effetti tessili per il design contemporaneo.</p>
         </div>
       </div>
-      <div class="line-card">
-        <div class="visual v-poro"></div>
+      <div class="family-card">
+        <div class="visual v-pietra"></div>
         <div class="overlay"></div>
         <div class="arrow">→</div>
         <div class="content">
-          <span class="num-tag">LINEA 03</span>
-          <h3>Poro Legno</h3>
-          <p>Texture effetto legno con poro a vista. Naturalezza autentica.</p>
+          <span class="num-tag">FAMIGLIA · 25+ DECORI</span>
+          <h3>Pietra e Marmi</h3>
+          <p>Effetti minerali per progetti di pregio e contract.</p>
         </div>
       </div>
-      <div class="line-card">
-        <div class="visual v-print"></div>
+      <div class="family-card">
+        <div class="visual v-lucidi"></div>
         <div class="overlay"></div>
         <div class="arrow">→</div>
         <div class="content">
-          <span class="num-tag">LINEA 04</span>
-          <h3>Print</h3>
-          <p>Stampa decorativa digitale custom. Per progetti unici.</p>
+          <span class="num-tag">FAMIGLIA · 35+ DECORI</span>
+          <h3>Lucidi e Gloss</h3>
+          <p>Eleganza specchiante per cucine e mobili premium.</p>
         </div>
       </div>
-      <div class="line-card">
-        <div class="visual v-plex"></div>
+      <div class="family-card">
+        <div class="visual v-fantasia"></div>
         <div class="overlay"></div>
         <div class="arrow">→</div>
         <div class="content">
-          <span class="num-tag">LINEA 05</span>
-          <h3>Plex</h3>
-          <p>Finitura plexiglass acrilica. Profondità e brillantezza.</p>
+          <span class="num-tag">FAMIGLIA · 30+ DECORI</span>
+          <h3>Fantasia e Stampa Digitale</h3>
+          <p>Stampe custom per allestimenti e progetti unici.</p>
         </div>
       </div>
-      <div class="line-card">
-        <div class="visual v-gloss"></div>
+      <div class="family-card">
+        <div class="visual v-monocromatici"></div>
         <div class="overlay"></div>
         <div class="arrow">→</div>
         <div class="content">
-          <span class="num-tag">LINEA 06</span>
-          <h3>Gloss</h3>
-          <p>Ultra-lucido specchiante. Massima riflessione e impatto visivo.</p>
+          <span class="num-tag">FAMIGLIA · 40+ DECORI</span>
+          <h3>Monocromatici</h3>
+          <p>Tinte unite, dal bianco al nero, per il design contemporaneo.</p>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- SISTEMA DECORO × SUPPORTO -->
-<section id="sistema" class="system-section">
+<!-- SUPPORTI TECNICI -->
+<section id="supporti" class="system-section">
   <div class="container">
     <div class="system-grid">
       <div class="system-text">
-        <div class="section-eyebrow">Sistema Fipan</div>
-        <h2>Decoro <span class="accent">×</span> Supporto</h2>
-        <p class="lead">Ogni decoro Fipan è disponibile su quattro supporti tecnici, ciascuno selezionabile in versione standard, ignifuga o idrofuga. Una matrice completa che copre ogni esigenza tecnica e progettuale, dal mobile al contract.</p>
+        <div class="section-eyebrow">Supporti tecnici</div>
+        <h2>I <span class="accent">6 supporti</span> Fipan</h2>
+        <p class="lead">Realizziamo componenti semilavorati per il settore arredo specializzati nella produzione di bilaminato su sei diversi supporti tecnici. Ogni decoro è disponibile sui supporti che meglio rispondono alle esigenze tecniche e applicative dell'industria del mobile.</p>
         <ul>
-          <li>Multistrato di pioppo, betulla, okumé
-            <span class="desc">Per applicazioni leggere e progetti curvati</span>
+          <li>Diverse dimensioni e spessori a richiesta
+            <span class="desc">Ogni commessa è dimensionata sul progetto del cliente</span>
           </li>
-          <li>Listellari in abete e pioppo
-            <span class="desc">Anima massellata per stabilità strutturale</span>
+          <li>Versioni standard, ignifugo e idrofugo
+            <span class="desc">Per i settori contract regolamentati (alberghi, navi, locali pubblici)</span>
           </li>
-          <li>MDF · standard, ignifugo, idrofugo
-            <span class="desc">Lavorabilità ottimale, ideale per anta sagomata</span>
+          <li>Produzione su commessa con tempi competitivi
+            <span class="desc">Flessibilità che i grandi player industriali non garantiscono</span>
           </li>
-          <li>Truciolare · standard, ignifugo, idrofugo
-            <span class="desc">Massima resa industriale e ottimizzazione costi</span>
+          <li>Ampiezza decoro × supporto unica al Sud Italia
+            <span class="desc">Stessi decori disponibili su tutti i supporti compatibili</span>
           </li>
         </ul>
       </div>
-      <div class="matrix-card">
-        <div class="matrix-title">Matrice di disponibilità</div>
-        <h4>Decoro × Supporto · combinazioni</h4>
-        <div class="matrix-table">
-          <div class="head">Linea decorativa</div>
-          <div class="head">Multistrato</div>
-          <div class="head">Listellare</div>
-          <div class="head">MDF</div>
-          <div class="head">Truciolare</div>
-
-          <div class="row-label">Shining Oak<small>Rovere lucido</small></div>
-          <div class="check">●</div><div class="check">●</div><div class="check">●</div><div class="check">●</div>
-
-          <div class="row-label">Linea Cera<small>Cerato opaco</small></div>
-          <div class="check">●</div><div class="check">●</div><div class="check">●</div><div class="check">●</div>
-
-          <div class="row-label">Poro Legno<small>Texture aperta</small></div>
-          <div class="check">●</div><div class="check">●</div><div class="check">●</div><div class="check">●</div>
-
-          <div class="row-label">Print<small>Stampa digitale</small></div>
-          <div class="check">●</div><div class="dash">—</div><div class="check">●</div><div class="check">●</div>
-
-          <div class="row-label">Plex<small>Acrilica</small></div>
-          <div class="dash">—</div><div class="dash">—</div><div class="check">●</div><div class="check">●</div>
-
-          <div class="row-label">Gloss<small>Ultra lucido</small></div>
-          <div class="dash">—</div><div class="dash">—</div><div class="check">●</div><div class="check">●</div>
+      <div class="supports-grid">
+        <div class="support-card">
+          <div class="num">SUPPORTO 01</div>
+          <h3>Listellare</h3>
+          <p>Anima massellata di abete o pioppo per stabilità strutturale e leggerezza ottimale.</p>
         </div>
-        <div class="matrix-legend">
-          <span class="key"><span class="check">●</span> Disponibile</span>
-          <span>Versioni: standard · ignifugo · idrofugo a richiesta</span>
+        <div class="support-card">
+          <div class="num">SUPPORTO 02</div>
+          <h3>Multistrato Pioppo</h3>
+          <p>Per applicazioni leggere, progetti curvati, mobili che richiedono elasticità.</p>
+        </div>
+        <div class="support-card">
+          <div class="num">SUPPORTO 03</div>
+          <h3>Multistrato Okoumé</h3>
+          <p>Resistenza e versatilità per ambienti esposti e applicazioni di pregio.</p>
+        </div>
+        <div class="support-card">
+          <div class="num">SUPPORTO 04</div>
+          <h3>Truciolare</h3>
+          <p>Massima resa industriale e ottimizzazione costi per l'industria del mobile.</p>
+        </div>
+        <div class="support-card">
+          <div class="num">SUPPORTO 05</div>
+          <h3>MDF</h3>
+          <p>Lavorabilità ottimale, ideale per ante sagomate e finiture verniciate.</p>
+        </div>
+        <div class="support-card">
+          <div class="num">SUPPORTO 06</div>
+          <h3>LSB</h3>
+          <p>Pannello strutturale ad alta densità per applicazioni industriali specifiche.</p>
         </div>
       </div>
     </div>
@@ -1132,25 +1113,25 @@
     <div class="section-header">
       <div class="section-eyebrow">Settori di applicazione</div>
       <h2>Per chi <span class="accent">lavoriamo</span></h2>
-      <p class="lead">Il bilaminato Fipan è il semilavorato decorativo che entra nella filiera del mobile, del contract e dell'arredo professionale. Dalla produzione industriale di cucine alla falegnameria artigiana, dallo studio di architettura all'allestimento navale.</p>
+      <p class="lead">Il bilaminato Fipan è il semilavorato decorativo che entra nella filiera B2B del mobile e dell'arredamento. Dalla produzione industriale di cucine all'arredo contract, dalle porte agli allestimenti, dal mobile su misura a marchio agli articoli prodotti per conto terzi.</p>
     </div>
     <div class="applications-grid">
       <div class="app-card">
         <div class="num">01</div>
         <h3>Industria del Mobile</h3>
-        <p>Cucine in serie, armadi, mobili componibili. Riproducibilità del decoro su lotti successivi e gestione tecnica del capitolato.</p>
+        <p>Cucine in serie, armadi, mobili componibili per i grandi marchi del mobile italiano. Riproducibilità del decoro su lotti successivi e gestione tecnica del capitolato.</p>
         <a href="#" class="read-more">Scopri</a>
       </div>
       <div class="app-card">
         <div class="num">02</div>
         <h3>Arredo Contract</h3>
-        <p>Alberghi, ristoranti, retail, navi da crociera. Versioni ignifuga e idrofuga per i settori regolamentati.</p>
+        <p>Alberghi, ristoranti, retail, navi da crociera, residence, GDO. Versioni ignifuga e idrofuga per i settori regolamentati.</p>
         <a href="#" class="read-more">Scopri</a>
       </div>
       <div class="app-card">
         <div class="num">03</div>
-        <h3>Falegnameria Artigiana</h3>
-        <p>Mobili su misura, cucine private, allestimenti residenziali. Lotti modulari, mazzetta sempre aggiornata, prossimità Sud Italia.</p>
+        <h3>Produzione Conto Terzi</h3>
+        <p>Mobilifici che producono per altri marchi su capitolato. Affidabilità di fornitura, ampiezza di catalogo, riproducibilità nel tempo.</p>
         <a href="#" class="read-more">Scopri</a>
       </div>
       <div class="app-card">
@@ -1167,8 +1148,8 @@
       </div>
       <div class="app-card">
         <div class="num">06</div>
-        <h3>Studio di Progettazione</h3>
-        <p>Architetti, interior designer, allestitori. Catalogo digitale, schede tecniche, campionatura rapida per i tuoi capitolati.</p>
+        <h3>Distribuzione Grossisti</h3>
+        <p>Per i grossisti del settore pannellistica decorativa che vogliono offrire alla propria rete locale un brand italiano riconoscibile, con supporto commerciale costante.</p>
         <a href="#" class="read-more">Scopri</a>
       </div>
     </div>
@@ -1180,26 +1161,29 @@
   <div class="container">
     <div class="section-header">
       <div class="section-eyebrow">A chi parliamo</div>
-      <h2>Tre <span class="accent">interlocutori</span>, una sola filiera</h2>
-      <p class="lead">Fipan dialoga con tre profili professionali distinti, ognuno con esigenze proprie. Il sito offre ai tre target il percorso e le informazioni più adatte.</p>
+      <h2>Tre <span class="accent">interlocutori</span> della filiera B2B</h2>
+      <p class="lead">Fipan dialoga con tre profili professionali strutturati dell'industria del mobile. Il sito offre ai tre target il percorso e le informazioni più adatte.</p>
     </div>
     <div class="targets-grid">
       <div class="target">
         <div class="role-tag">Target 01</div>
-        <h3>Falegname Artigiano del Sud</h3>
-        <p>Disponibilità immediata, mazzetta fisica aggiornata, lotti modulari, prezzo competitivo grazie alla produzione locale. La quantità giusta nel tempo giusto.</p>
+        <h3>Costruttore di Mobili a Marchio</h3>
+        <div class="target-example">esempio · Alindar</div>
+        <p>Cucine, armadi, mobili componibili a marchio proprio. Cerca riproducibilità del decoro su lotti successivi, ampiezza di gamma, certezze sui tempi di consegna.</p>
         <a href="#" class="target-link">Scopri il percorso</a>
       </div>
       <div class="target">
         <div class="role-tag">Target 02</div>
-        <h3>Mobilificio Industriale Contract</h3>
-        <p>Ampiezza supporti × decoro, riproducibilità del lotto, ignifugo e idrofugo per i settori regolamentati, dialogo tecnico diretto col produttore.</p>
+        <h3>Produttore Conto Terzi</h3>
+        <div class="target-example">esempio · Progetto Legno</div>
+        <p>Realizza mobili per altri marchi su capitolato cliente. Cerca disponibilità rapida del decoro × supporto richiesto, costanza qualitativa, dialogo tecnico diretto.</p>
         <a href="#" class="target-link">Scopri il percorso</a>
       </div>
       <div class="target">
         <div class="role-tag">Target 03</div>
-        <h3>Studio Architettura · Designer</h3>
-        <p>Catalogo digitale, schede tecniche scaricabili, campionatura rapida, finiture trend (Plex, Gloss, Print) per moodboard e capitolati.</p>
+        <h3>Grossista Pannellistica Decorativa</h3>
+        <div class="target-example">distribuzione B2B</div>
+        <p>Distribuisce a falegnamerie strutturate, mobilifici locali, contract territoriali. Cerca brand italiano riconoscibile, supporto commerciale, prezzi competitivi.</p>
         <a href="#" class="target-link">Scopri il percorso</a>
       </div>
     </div>
@@ -1212,15 +1196,15 @@
     <div class="services-cta-header">
       <div class="section-eyebrow">Servizi al cliente</div>
       <h2>Due modi per <span class="accent">iniziare</span></h2>
-      <p class="lead">Sia che tu voglia toccare con mano le finiture, sia che tu abbia bisogno di un supporto tecnico-progettuale, il nostro team commerciale è dedicato ai professionisti della filiera del legno.</p>
+      <p class="lead">Sia che tu voglia toccare con mano le finiture, sia che tu abbia bisogno di un supporto tecnico sul capitolato, il nostro team commerciale è dedicato esclusivamente ai professionisti dell'industria del mobile.</p>
     </div>
     <div class="services-grid">
       <div class="service-card">
         <div class="service-icon">01</div>
         <h3>Richiedi campioni</h3>
-        <p>Ricevi gratuitamente le mazzette delle 6 linee Fipan con i supporti disponibili, per scegliere a tatto la finitura giusta nei tuoi progetti.</p>
+        <p>Ricevi gratuitamente le mazzette dei decori Fipan abbinate ai supporti disponibili, per scegliere a tatto la finitura giusta nei tuoi progetti.</p>
         <ul>
-          <li>Mazzette delle 6 linee complete</li>
+          <li>Mazzette dei decori complete</li>
           <li>Versione fisica · spedizione gratuita</li>
           <li>Disponibilità anche di pannelli campione</li>
           <li>Spedizione in 3-5 giorni lavorativi</li>
@@ -1235,7 +1219,7 @@
           <li>Analisi del tuo capitolato di progetto</li>
           <li>Consulenza tecnica dedicata</li>
           <li>Preventivi personalizzati per commessa</li>
-          <li>Supporto per ignifugo / idrofugo / certificazioni</li>
+          <li>Supporto per ignifugo · idrofugo · certificazioni</li>
         </ul>
         <a href="#" class="btn-primary">Prenota consulenza</a>
       </div>
@@ -1249,7 +1233,7 @@
     <div class="section-header">
       <div class="section-eyebrow">Blog tecnico</div>
       <h2>Le <span class="accent">guide</span> del bilaminato</h2>
-      <p class="lead">Approfondimenti tecnici, guide alla scelta della finitura e del supporto, tendenze dell'arredo. Contenuti pensati per i professionisti della filiera.</p>
+      <p class="lead">Approfondimenti tecnici, guide alla scelta della finitura e del supporto, tendenze dell'arredo. Contenuti pensati per i professionisti dell'industria del mobile.</p>
     </div>
     <div class="blog-teaser">
       <div class="blog-card">
@@ -1259,7 +1243,7 @@
         <div class="blog-content">
           <div class="blog-date">15 Aprile 2026</div>
           <h3>HPL, CPL o melaminico: come scegliere il bilaminato giusto</h3>
-          <p>Le tre tecnologie di rivestimento a confronto. Differenze tecniche, applicazioni ideali, fascia di prezzo.</p>
+          <p>Le tre tecnologie di rivestimento a confronto. Differenze tecniche, applicazioni ideali, fascia di prezzo per il professionista.</p>
         </div>
       </div>
       <div class="blog-card">
@@ -1268,8 +1252,8 @@
         </div>
         <div class="blog-content">
           <div class="blog-date">8 Aprile 2026</div>
-          <h3>Linea Cera: perché l'opaco sta tornando protagonista nelle cucine</h3>
-          <p>Il ritorno del finishing opaco nei progetti residenziali e contract. Il caso della Linea Cera Fipan.</p>
+          <h3>I decori materici nel mobile contract 2026</h3>
+          <p>Effetti cemento, terre, tessili: i trend del Salone del Mobile e le combinazioni decoro × supporto Fipan più richieste.</p>
         </div>
       </div>
       <div class="blog-card">
@@ -1313,32 +1297,32 @@
         </ul>
       </div>
       <div class="sitemap-col">
-        <h3><span class="num">2</span>Le 6 Linee</h3>
+        <h3><span class="num">2</span>Decori (200+)</h3>
         <ul>
-          <li>Shining Oak</li>
-          <li>Linea Cera</li>
-          <li>Poro Legno</li>
-          <li>Print</li>
-          <li>Plex</li>
-          <li>Gloss</li>
+          <li>Rovere e Legni Naturali</li>
+          <li>Materici</li>
+          <li>Pietra e Marmi</li>
+          <li>Lucidi e Gloss</li>
+          <li>Fantasia e Stampa Digitale</li>
+          <li>Monocromatici</li>
           <li>Catalogo PDF</li>
         </ul>
       </div>
       <div class="sitemap-col">
         <h3><span class="num">3</span>Supporti</h3>
         <ul>
-          <li>Multistrato
-            <ul><li>Pioppo · Betulla · Okumé</li></ul>
-          </li>
-          <li>Listellari
+          <li>Listellare
             <ul><li>Abete · Pioppo</li></ul>
+          </li>
+          <li>Multistrato Pioppo</li>
+          <li>Multistrato Okoumé</li>
+          <li>Truciolare
+            <ul><li>Std · Ignifugo · Idrofugo</li></ul>
           </li>
           <li>MDF
             <ul><li>Std · Ignifugo · Idrofugo</li></ul>
           </li>
-          <li>Truciolare
-            <ul><li>Std · Ignifugo · Idrofugo</li></ul>
-          </li>
+          <li>LSB</li>
         </ul>
       </div>
       <div class="sitemap-col">
@@ -1346,10 +1330,10 @@
         <ul>
           <li>Industria del mobile</li>
           <li>Arredo contract</li>
-          <li>Falegnameria artigiana</li>
+          <li>Produzione conto terzi</li>
           <li>Porte e stipiti</li>
           <li>Allestimenti</li>
-          <li>Studio progettazione</li>
+          <li>Distribuzione grossisti</li>
         </ul>
       </div>
       <div class="sitemap-col">
@@ -1374,18 +1358,19 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <img src="data:image/jpeg;base64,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rNu/X8ZJJsC9R0ieynMXiz0T3eHfNp3veKG01CztmCL0ypX5SoddumT14LjCW4GLc2quvIM7JtCAauinjF6we64e490ZFYXMYMMsavOXlyhSnq0PC6AFspa2Co39zKxnqnv4XbFTz/XC7GK8T8y+PU1OsozZ7dItjisvtzjsSkyYWn9HR9fyF3Tbh6J7vDvm073vPRONw7J8ywBmoecPxJBOILi7nC+9wAhO45kyBqc2548Pee6HqLHQtL67yrKmsK5Nl4YY8C16iuZpGLsLGO/YWumKUA3VZvN70w6mUSsHhfnqaPWXYwGeo/EAQsdJ54GvV9wvTPSYsZrNQ+POfsU/YoMZd5v4n7T8T96n7FBnL1V+J+0/ED+59Rb7/wAQLEN6/ifsU/Yp+4/Eq+z8T9impHVX4n7T8QyADq+p+0/EGUPRT4n7FP2H4mJBvX8TAljmvqZUDkj4n7FBGReL6mBBHV9TUJ1T8RZBdF9cKLydPz98TSUkBpwMzfmRLwcSJx8C7y/o778b6/Ud0FbPBEI0mTBphaHT8v6U+i6iZV4D93O7IgAQyVf4/wCAX//aAAwDAQICAgMCAAAQ8888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888865+88888888888888886s0AR7x2+4594+833888+/G/O+u0CS2ZjjUM6z30810Gc726ICcfV/J/8LT3/txmuPufOvOM/wD/AM67+96xnRbzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz/2gAIAQMCAT8Q/wBQmlrIFPgQGlXOl5IZ57KB8PX/AMOC9eOmea+DVh1mFiHNV05YEyfJDCmapkETM8F2M1aNmjBBLSzijG+ymZ6wNwqmw448JWfSizhpmq8naHJW2VpC8bCDAAN2ULL3QyBiwiAzxBfhjM3TovI1V5BFTbFLAWhulzcB54QFXq1gC6LzRBmSymbWFDjBKgLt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" alt="Fipan SRL">
-        <p>Fipan SRL · Produttore italiano di pannelli bilaminati decorativi. Made in South Italy. Sei linee, quattro supporti, una sola firma calabrese.</p>
+        <p>Fipan SRL · Produttore italiano di pannelli bilaminati per l'industria del mobile e dell'arredamento. Affidabilità, continuità e attenzione al dettaglio al servizio dei professionisti.</p>
         <div class="socials">
           <a href="#" title="Instagram">IG</a>
           <a href="#" title="Facebook">FB</a>
           <a href="#" title="LinkedIn">IN</a>
           <a href="#" title="Pinterest">PT</a>
+          <a href="#" title="YouTube">YT</a>
         </div>
       </div>
       <div class="footer-col">
         <h4>Sede</h4>
         <ul>
-          <li>Contrada Bosco Amatello</li>
+          <li>Viale San Bruno</li>
           <li>88046 Lamezia Terme (CZ)</li>
           <li>Italia</li>
           <li><a href="#">Apri su Google Maps</a></li>
@@ -1404,7 +1389,7 @@
       <div class="footer-col">
         <h4>Brand</h4>
         <ul>
-          <li><a href="#">Le 6 Linee</a></li>
+          <li><a href="#">Decori (200+)</a></li>
           <li><a href="#">Supporti tecnici</a></li>
           <li><a href="#">Blog tecnico</a></li>
           <li><a href="#">Area Riservata</a></li>
